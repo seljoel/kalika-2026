@@ -117,7 +117,7 @@ export default function CountdownTimer() {
             Festival is Live
           </span>
         </div>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 justify-center">
           <FlipUnit value={elapsed.days} label="Days" />
           <Separator />
           <FlipUnit value={elapsed.hours} label="Hours" />
@@ -133,7 +133,7 @@ export default function CountdownTimer() {
 
   // ─── Pre-fest countdown ───
   return (
-    <div className="flex items-center gap-1 sm:gap-2">
+    <div className="flex items-center gap-1 sm:gap-2 justify-center">
       <FlipUnit value={timeLeft.days} label="Days" />
       <Separator />
       <FlipUnit value={timeLeft.hours} label="Hours" />
