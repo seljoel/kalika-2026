@@ -9,6 +9,7 @@ import {
   ToggleLeft,
   ToggleRight,
   CheckCircle,
+  DownloadIcon,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useEvents } from '../../hooks/useEvents';
@@ -16,6 +17,7 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import ErrorState from '../../components/ui/ErrorState';
 import EmptyState from '../../components/ui/EmptyState';
 import type { Event, EventFormData, EventType, EventStatus } from '../../types';
+import { useNavigate } from 'react-router-dom';
 
 const emptyForm: EventFormData = {
   name: '',
@@ -32,6 +34,7 @@ const emptyForm: EventFormData = {
 };
 
 export default function AdminEventsPage() {
+  const navigate = useNavigate()
   const { data: events, loading, error, refetch } = useEvents(
     (q) => (q as any).order('date').order('start_time')
   );
@@ -170,12 +173,12 @@ export default function AdminEventsPage() {
                   </span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${event.status === 'ongoing'
-                        ? 'bg-green-500/10 text-green-400'
-                        : event.status === 'results_pending'
-                          ? 'bg-amber-500/10 text-amber-400'
-                          : event.status === 'results_published'
-                            ? 'bg-kalika-cream/5 text-kalika-cream/40'
-                            : 'bg-kalika-gold/10 text-kalika-gold'
+                      ? 'bg-green-500/10 text-green-400'
+                      : event.status === 'results_pending'
+                        ? 'bg-amber-500/10 text-amber-400'
+                        : event.status === 'results_published'
+                          ? 'bg-kalika-cream/5 text-kalika-cream/40'
+                          : 'bg-kalika-gold/10 text-kalika-gold'
                       }`}
                   >
                     {event.status.replace('_', ' ')}
@@ -193,8 +196,8 @@ export default function AdminEventsPage() {
                   onClick={() => toggleSpotReg(event)}
                   title={event.spot_registration_available ? 'Disable spot reg' : 'Enable spot reg'}
                   className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.spot_registration_available
-                      ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
-                      : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
+                    ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
+                    : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
                     }`}
                 >
                   {event.spot_registration_available ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
@@ -213,20 +216,32 @@ export default function AdminEventsPage() {
                   </button>
                 ) : null}
 
-                <button
-                  onClick={() => openEdit(event)}
-                  className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
-                  title="Edit"
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => deleteEvent(event)}
-                  className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
-                  title="Delete"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                {event.status !== "results_published" &&
+                  <>
+                    <button
+                      onClick={() => openEdit(event)}
+                      className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
+                      title="Edit"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      onClick={() => deleteEvent(event)}
+                      className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
+                      title="Delete"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </>}
+
+                {event.status === "results_published"
+                  && <button
+                    onClick={() => navigate(`/admin/certificates/${event.id}`)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-green-500/20 bg-green-500/5 px-2.5 py-1.5 text-[11px] font-medium text-green-400/70 transition-colors hover:text-green-400"
+                    title="Certificates">
+                    <DownloadIcon className="h-3.5 w-3.5" /> Certificates
+                  </button>
+                }
               </div>
             </div>
           ))}

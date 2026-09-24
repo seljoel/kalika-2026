@@ -80,7 +80,7 @@ export interface Profile {
 // ──────────────────────────────────────────────
 
 export interface EventWithResults extends Event {
-  results: Result[];
+  results: (Result & { departments: Department })[];
 }
 
 export interface ResultWithEvent extends Result {
