@@ -13,8 +13,9 @@ import CountdownTimer, { useFestPhase } from '../components/ui/CountdownTimer';
 import StatusBadge from '../components/ui/StatusBadge';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ErrorState from '../components/ui/ErrorState';
+import { useEvents } from '../hooks/useEvents';
 import { useSupabaseQuery } from '../hooks/useSupabase';
-import type { Event, Announcement, LeaderboardSummary } from '../types';
+import type { Announcement, LeaderboardSummary } from '../types';
 
 /* ─── Section wrapper ─── */
 function Section({
@@ -65,7 +66,7 @@ function EventCard({ event }: { event: Event }) {
           {event.type}
         </span>
       </div>
-      <StatusBadge status={event.status} spotRegistration={event.spot_registration} className="mb-3" />
+      <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} className="mb-3" />
       <div className="mt-auto flex flex-wrap items-center gap-3 text-xs text-kalika-cream/40">
         <span className="flex items-center gap-1">
           <Clock className="h-3.5 w-3.5" />
@@ -86,7 +87,7 @@ export default function HomePage() {
 
   // Fetch data
   const { data: allEvents, loading: eventsLoading, error: eventsError, refetch: refetchEvents } =
-    useSupabaseQuery<Event>('events');
+    useEvents();
 
   const { data: announcements, loading: annLoading } =
     useSupabaseQuery<Announcement>('announcements', '*', (q) =>
@@ -95,7 +96,7 @@ export default function HomePage() {
 
   const { data: leaderboard, loading: lbLoading } =
     useSupabaseQuery<LeaderboardSummary>('leaderboard_summary', '*', (q) =>
-      (q as any).order('rank', { ascending: true }).limit(5)
+      (q as any).limit(5)
     );
 
   const ongoingEvents = allEvents.filter((e) => e.status === 'ongoing');
@@ -313,7 +314,7 @@ export default function HomePage() {
                           : 'bg-kalika-cream/5 text-kalika-cream/40'
                   }`}
                 >
-                  {dept.rank}
+                  {i + 1}
                 </div>
 
                 {/* Name + bar */}

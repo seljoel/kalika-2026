@@ -1,62 +1,65 @@
 // ──────────────────────────────────────────────
 // KALIKA 2026 — Supabase Table Types
+// Aligned with DB_SCHEMA_REFERENCE.sql
 // ──────────────────────────────────────────────
 
-export type EventType = 'individual' | 'group' | 'stage';
-export type EventStatus = 'upcoming' | 'ongoing' | 'completed';
+export type EventType = 'individual' | 'group';
+export type EventStatus = 'upcoming' | 'ongoing' | 'results_pending' | 'results_published';
 export type AnnouncementPriority = 'normal' | 'important' | 'urgent';
 
 export interface Department {
-  id: number;
+  id: string;             // UUID
   name: string;
   short_name: string;
-  color: string;
+  created_at: string;
 }
 
 export interface Event {
-  id: number;
+  id: string;             // UUID
   name: string;
-  description: string;
   type: EventType;
-  status: EventStatus;
-  date: string;            // separate date column (YYYY-MM-DD)
-  start_time: string;
-  end_time: string;
+  date: string;           // DATE (YYYY-MM-DD)
+  start_time: string;     // TIME
+  end_time: string;       // TIME
   venue: string;
-  coordinator_name: string;
-  coordinator_phone: string;
-  rules: string | null;
-  max_participants: number | null;
-  spot_registration: boolean;
-  department_id: number | null;
+  coordinator_name: string | null;
+  coordinator_contact: string | null;
+  guidelines_url: string | null;
+  spot_registration_available: boolean;
+  status: EventStatus;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Result {
-  id: number;
-  event_id: number;
-  position: number;        // 1, 2, 3
-  participant_name: string;
-  department_id: number | null;
-  points: number;
+  id: string;             // UUID
+  event_id: string;       // UUID FK → events
+  position: number;       // 1, 2, or 3
+  student_name: string | null;   // nullable for group events
+  year: string | null;           // nullable for group events
+  department_id: string;  // UUID FK → departments (NOT NULL)
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Announcement {
-  id: number;
+  id: string;             // UUID
   title: string;
   content: string;
   priority: AnnouncementPriority;
-  created_at: string;
   is_pinned: boolean;
+  is_published: boolean;
+  published_at: string;
+  created_at: string;
 }
 
 export interface LeaderboardSummary {
-  department_id: number;
+  department_id: string;  // UUID
   department_name: string;
+  short_name: string;
   total_points: number;
   individual_points: number;
   group_points: number;
-  stage_points: number;
-  rank: number;
 }
 
 // ──────────────────────────────────────────────
@@ -84,13 +87,21 @@ export interface ResultWithEvent extends Result {
   events: Pick<Event, 'id' | 'name' | 'type'>;
 }
 
+export interface ResultWithDepartment extends Result {
+  departments: Pick<Department, 'id' | 'name' | 'short_name'> | null;
+}
+
+export interface ResultWithEventAndDepartment extends Result {
+  events: Pick<Event, 'id' | 'name' | 'type'>;
+  departments: Pick<Department, 'id' | 'name' | 'short_name'> | null;
+}
+
 // ──────────────────────────────────────────────
 // Form input types for Admin CRUD
 // ──────────────────────────────────────────────
 
 export interface EventFormData {
   name: string;
-  description: string;
   type: EventType;
   status: EventStatus;
   date: string;
@@ -98,18 +109,16 @@ export interface EventFormData {
   end_time: string;
   venue: string;
   coordinator_name: string;
-  coordinator_phone: string;
-  rules: string;
-  max_participants: number | null;
-  spot_registration: boolean;
-  department_id: number | null;
+  coordinator_contact: string;
+  guidelines_url: string;
+  spot_registration_available: boolean;
 }
 
 export interface ResultFormRow {
   position: number;
-  participant_name: string;
-  department_id: number | null;
-  points: number;
+  student_name: string;
+  year: string;
+  department_id: string | null;
 }
 
 export interface AnnouncementFormData {
@@ -117,4 +126,5 @@ export interface AnnouncementFormData {
   content: string;
   priority: AnnouncementPriority;
   is_pinned: boolean;
+  is_published: boolean;
 }

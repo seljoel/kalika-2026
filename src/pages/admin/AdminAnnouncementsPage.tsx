@@ -20,6 +20,7 @@ const emptyForm: AnnouncementFormData = {
   content: '',
   priority: 'normal',
   is_pinned: false,
+  is_published: true,
 };
 
 export default function AdminAnnouncementsPage() {
@@ -30,7 +31,7 @@ export default function AdminAnnouncementsPage() {
   );
 
   const [modalOpen, setModalOpen] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<AnnouncementFormData>(emptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -49,6 +50,7 @@ export default function AdminAnnouncementsPage() {
       content: ann.content,
       priority: ann.priority,
       is_pinned: ann.is_pinned,
+      is_published: ann.is_published,
     });
     setFormError(null);
     setModalOpen(true);
@@ -220,7 +222,7 @@ export default function AdminAnnouncementsPage() {
                     <option value="urgent">Urgent</option>
                   </select>
                 </div>
-                <div className="flex items-end">
+                <div className="flex flex-col gap-2">
                   <label className="flex cursor-pointer items-center gap-3">
                     <input
                       type="checkbox"
@@ -229,6 +231,15 @@ export default function AdminAnnouncementsPage() {
                       className="h-4 w-4 rounded border-kalika-gold/30 bg-kalika-bg accent-kalika-gold"
                     />
                     <span className="text-sm text-kalika-cream/60">Pin to top</span>
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={form.is_published}
+                      onChange={(e) => updateForm('is_published', e.target.checked)}
+                      className="h-4 w-4 rounded border-kalika-gold/30 bg-kalika-bg accent-kalika-gold"
+                    />
+                    <span className="text-sm text-kalika-cream/60">Publish immediately</span>
                   </label>
                 </div>
               </div>

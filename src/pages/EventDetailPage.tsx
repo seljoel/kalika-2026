@@ -1,10 +1,11 @@
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clock, MapPin, Users, Phone, User, Award, Zap } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Phone, User, Award, Zap, ExternalLink, Building2 } from 'lucide-react';
 import { useSupabaseSingle, useSupabaseQuery } from '../hooks/useSupabase';
+import { getEffectiveEventStatus } from '../utils/eventStatus';
 import StatusBadge from '../components/ui/StatusBadge';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ErrorState from '../components/ui/ErrorState';
-import type { Event, Result } from '../types';
+import type { Event, ResultWithDepartment } from '../types';
 
 const medalColors: Record<number, { bg: string; text: string; label: string }> = {
   1: { bg: 'bg-yellow-500/15 border-yellow-500/30', text: 'text-yellow-400', label: '1st Place' },
@@ -15,16 +16,19 @@ const medalColors: Record<number, { bg: string; text: string; label: string }> =
 export default function EventDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { data: event, loading, error } = useSupabaseSingle<Event>('events', id);
-  const { data: results } = useSupabaseQuery<Result>(
+  const { data: results } = useSupabaseQuery<ResultWithDepartment>(
     'results',
-    '*',
-    (q) => (q as any).eq('event_id', Number(id)).order('position', { ascending: true }),
+    '*, departments(id, name, short_name)',
+    (q) => (q as any).eq('event_id', id).order('position', { ascending: true }),
     [id]
   );
 
   if (loading) return <LoadingSpinner fullPage message="Loading event details..." />;
   if (error) return <div className="mx-auto max-w-3xl px-4 py-20"><ErrorState message={error} /></div>;
   if (!event) return <div className="mx-auto max-w-3xl px-4 py-20"><ErrorState message="Event not found." /></div>;
+
+  // Overlay derived status so the detail page also reflects live time
+  const liveEvent: Event = { ...event, status: getEffectiveEventStatus(event) };
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
@@ -41,11 +45,11 @@ export default function EventDetailPage() {
       <div className="mb-8 animate-fadeInUp">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="rounded-md border border-kalika-gold/20 bg-kalika-gold/5 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-kalika-gold">
-            {event.type}
+            {liveEvent.type}
           </span>
-          <StatusBadge status={event.status} spotRegistration={event.spot_registration} />
+          <StatusBadge status={liveEvent.status} spotRegistration={liveEvent.spot_registration_available} />
         </div>
-        <h1 className="font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">{event.name}</h1>
+        <h1 className="font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">{liveEvent.name}</h1>
       </div>
 
       {/* Details grid */}
@@ -54,8 +58,7 @@ export default function EventDetailPage() {
           { icon: CalendarIcon, label: 'Date', value: formatDate(event.date) },
           { icon: Clock, label: 'Time', value: `${event.start_time?.slice(0, 5)} – ${event.end_time?.slice(0, 5)}` },
           { icon: MapPin, label: 'Venue', value: event.venue },
-          ...(event.max_participants ? [{ icon: Users, label: 'Max Participants', value: `${event.max_participants}` }] : []),
-          ...(event.spot_registration ? [{ icon: Zap, label: 'Spot Registration', value: 'Available' }] : []),
+          ...(event.spot_registration_available ? [{ icon: Zap, label: 'Spot Registration', value: 'Available' }] : []),
         ].map((item, i) => (
           <div
             key={i}
@@ -72,21 +75,19 @@ export default function EventDetailPage() {
         ))}
       </div>
 
-      {/* Description */}
-      {event.description && (
-        <div className="mb-8 animate-fadeInUp" style={{ animationDelay: '0.15s' }}>
-          <h2 className="mb-3 font-serif text-lg font-semibold text-kalika-cream">About</h2>
-          <p className="leading-relaxed text-sm text-kalika-cream/60">{event.description}</p>
-        </div>
-      )}
-
-      {/* Rules */}
-      {event.rules && (
+      {/* Guidelines link */}
+      {event.guidelines_url && (
         <div className="mb-8 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-          <h2 className="mb-3 font-serif text-lg font-semibold text-kalika-cream">Rules</h2>
-          <div className="rounded-xl border border-kalika-gold/10 bg-kalika-surface p-5">
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-kalika-cream/60">{event.rules}</p>
-          </div>
+          <h2 className="mb-3 font-serif text-lg font-semibold text-kalika-cream">Guidelines</h2>
+          <a
+            href={event.guidelines_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-kalika-gold/10 bg-kalika-surface px-5 py-4 text-sm text-kalika-gold/70 transition-colors hover:text-kalika-gold hover:border-kalika-gold/30"
+          >
+            <ExternalLink className="h-4 w-4" />
+            View Event Guidelines
+          </a>
         </div>
       )}
 
@@ -101,11 +102,11 @@ export default function EventDetailPage() {
             {results.map((result) => {
               const medal = medalColors[result.position];
               return (
-                <div
-                  key={result.id}
-                  className={`flex items-center gap-3 rounded-xl border p-4 sm:gap-4 ${
+                <div key={result.id}
+                  className={`flex items-center gap-3 rounded-xl border p-4 sm:gap-4 border-l-4 ${
                     medal ? medal.bg : 'border-kalika-gold/10 bg-kalika-surface'
                   }`}
+                  style={{ borderLeftColor: result.position === 1 ? 'rgb(234 179 8 / 0.6)' : result.position === 2 ? 'rgb(156 163 175 / 0.5)' : 'rgb(180 83 9 / 0.5)' }}
                 >
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold sm:h-12 sm:w-12 sm:text-xl ${
@@ -115,17 +116,41 @@ export default function EventDetailPage() {
                     #{result.position}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-kalika-cream">
-                      {event.type === 'group' ? result.participant_name : result.participant_name}
-                    </p>
-                    <p className="text-xs text-kalika-cream/40">
-                      {medal ? medal.label : `Position ${result.position}`}
-                    </p>
+                    {liveEvent.type === 'group' ? (
+                      <>
+                        <p className="truncate font-semibold text-kalika-cream">
+                          {result.departments?.name || 'Team'}
+                        </p>
+                        {result.departments?.short_name && (
+                          <p className="flex items-center gap-1 text-xs text-kalika-cream/40">
+                            <Building2 className="h-3 w-3" />
+                            {result.departments.short_name}
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <p className="truncate font-semibold text-kalika-cream">
+                          {result.student_name || '—'}
+                        </p>
+                        <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-kalika-cream/40">
+                          {result.year && <span>Year {result.year}</span>}
+                          {result.departments && (
+                            <>
+                              {result.year && <span className="text-kalika-cream/20">·</span>}
+                              <span className="flex items-center gap-1">
+                                <Building2 className="h-3 w-3" />
+                                {result.departments.short_name || result.departments.name}
+                              </span>
+                            </>
+                          )}
+                        </p>
+                      </>
+                    )}
                   </div>
-                  <div className="shrink-0 text-right">
-                    <span className="font-serif text-lg font-bold text-kalika-gold">{result.points}</span>
-                    <p className="text-[10px] text-kalika-cream/30">points</p>
-                  </div>
+                  <span className={`shrink-0 text-xs font-semibold ${medal ? medal.text : 'text-kalika-cream/30'}`}>
+                    {medal ? medal.label : `Position ${result.position}`}
+                  </span>
                 </div>
               );
             })}
@@ -143,13 +168,13 @@ export default function EventDetailPage() {
             </div>
             <div>
               <p className="font-semibold text-kalika-cream">{event.coordinator_name}</p>
-              {event.coordinator_phone && (
+              {event.coordinator_contact && (
                 <a
-                  href={`tel:${event.coordinator_phone}`}
+                  href={`tel:${event.coordinator_contact}`}
                   className="mt-0.5 flex items-center gap-1 text-sm text-kalika-gold/70 transition-colors hover:text-kalika-gold"
                 >
                   <Phone className="h-3.5 w-3.5" />
-                  {event.coordinator_phone}
+                  {event.coordinator_contact}
                 </a>
               )}
             </div>

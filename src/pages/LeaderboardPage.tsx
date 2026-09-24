@@ -13,17 +13,17 @@ const rankStyle: Record<number, { badge: string; ring: string }> = {
 };
 
 export default function LeaderboardPage() {
-  const [expanded, setExpanded] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
+  // View already orders by total_points DESC
   const { data: leaderboard, loading, error, refetch } = useSupabaseQuery<LeaderboardSummary>(
     'leaderboard_summary',
-    '*',
-    (q) => (q as any).order('rank', { ascending: true })
+    'department_id, department_name, short_name, total_points, individual_points, group_points'
   );
 
   const maxPoints = leaderboard.length > 0 ? leaderboard[0]?.total_points || 1 : 1;
 
-  function toggleExpand(deptId: number) {
+  function toggleExpand(deptId: string) {
     setExpanded(expanded === deptId ? null : deptId);
   }
 
@@ -81,8 +81,9 @@ export default function LeaderboardPage() {
 
           {/* Full ranking list */}
           <div className="stagger space-y-2">
-            {leaderboard.map((dept) => {
-              const style = rankStyle[dept.rank];
+            {leaderboard.map((dept, index) => {
+              const rank = index + 1;  // View already sorted by total_points DESC
+              const style = rankStyle[rank];
               const isExpanded = expanded === dept.department_id;
               const barWidth = `${Math.max((dept.total_points / maxPoints) * 100, 2)}%`;
 
@@ -100,7 +101,7 @@ export default function LeaderboardPage() {
                         style ? style.badge : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40'
                       }`}
                     >
-                      {dept.rank}
+                      {rank}
                     </div>
 
                     {/* Name + bar */}
@@ -125,13 +126,12 @@ export default function LeaderboardPage() {
                     </div>
                   </button>
 
-                  {/* Expanded breakdown */}
+                  {/* Expanded breakdown — only Individual & Group (no stage in DB) */}
                   {isExpanded && (
-                    <div className="animate-fadeIn mt-1 ml-0 sm:ml-14 grid grid-cols-3 gap-2 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-3 sm:p-4">
+                    <div className="animate-fadeIn mt-1 ml-0 sm:ml-14 grid grid-cols-2 gap-2 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-3 sm:p-4">
                       {[
                         { label: 'Individual', value: dept.individual_points, color: 'text-blue-400' },
                         { label: 'Group', value: dept.group_points, color: 'text-emerald-400' },
-                        { label: 'Stage', value: dept.stage_points, color: 'text-purple-400' },
                       ].map((cat) => (
                         <div key={cat.label} className="text-center">
                           <p className="text-[9px] font-medium uppercase tracking-widest text-kalika-cream/30 sm:text-[10px]">

@@ -1,6 +1,7 @@
 import { useState, useMemo, type FormEvent } from 'react';
 import { Trophy, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
+import { useEvents } from '../../hooks/useEvents';
 import { useSupabaseQuery } from '../../hooks/useSupabase';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import ErrorState from '../../components/ui/ErrorState';
@@ -8,29 +9,29 @@ import type { Event, Department, Result, ResultFormRow } from '../../types';
 
 function emptyRows(): ResultFormRow[] {
   return [
-    { position: 1, participant_name: '', department_id: null, points: 0 },
-    { position: 2, participant_name: '', department_id: null, points: 0 },
-    { position: 3, participant_name: '', department_id: null, points: 0 },
+    { position: 1, student_name: '', year: '', department_id: null },
+    { position: 2, student_name: '', year: '', department_id: null },
+    { position: 3, student_name: '', year: '', department_id: null },
   ];
 }
 
 export default function AdminResultsPage() {
   const { data: events, loading: evLoading, error: evError, refetch: refetchEvents } =
-    useSupabaseQuery<Event>('events');
+    useEvents();
   const { data: departments, loading: depLoading } =
     useSupabaseQuery<Department>('departments', '*', (q) => (q as any).order('name'));
-  const { data: existingResults } =
+  const { data: existingResults, refetch: refetchResults } =
     useSupabaseQuery<Result>('results');
 
-  const [selectedEventId, setSelectedEventId] = useState<number | null>(null);
+  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [rows, setRows] = useState<ResultFormRow[]>(emptyRows());
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  // Events that are completed
-  const completedEvents = useMemo(
-    () => events.filter((e) => e.status === 'completed'),
+  // Events that are results_pending
+  const pendingEvents = useMemo(
+    () => events.filter((e) => e.status === 'results_pending'),
     [events]
   );
 
@@ -50,7 +51,7 @@ export default function AdminResultsPage() {
     );
   }
 
-  function handleSelectEvent(eventId: number | null) {
+  function handleSelectEvent(eventId: string | null) {
     setSelectedEventId(eventId);
     setRows(emptyRows());
     setFormError(null);
@@ -73,12 +74,12 @@ export default function AdminResultsPage() {
         setFormError(`Please select a department for position #${row.position}.`);
         return;
       }
-      if (!isGroup && !row.participant_name.trim()) {
-        setFormError(`Please enter a participant name for position #${row.position}.`);
+      if (!isGroup && !row.student_name.trim()) {
+        setFormError(`Please enter a student name for position #${row.position}.`);
         return;
       }
-      if (row.points <= 0) {
-        setFormError(`Please enter valid points for position #${row.position}.`);
+      if (!isGroup && !row.year.trim()) {
+        setFormError(`Please enter a year for position #${row.position}.`);
         return;
       }
     }
@@ -87,22 +88,27 @@ export default function AdminResultsPage() {
 
     const payload = rows.map((r) => ({
       event_id: selectedEventId,
-      position: r.position,
-      participant_name: isGroup ? `${departments.find((d) => d.id === r.department_id)?.name || 'Team'}` : r.participant_name.trim(),
+      position: parseInt(String(r.position), 10),
+      student_name: isGroup ? null : r.student_name.trim(),
+      year: isGroup ? null : r.year.trim(),
       department_id: r.department_id,
-      points: r.points,
     }));
 
     const { error: err } = await supabase.from('results').insert(payload);
 
-    setSubmitting(false);
     if (err) {
       setFormError(err.message);
+      setSubmitting(false);
     } else {
+      // Update event status to results_published
+      await supabase.from('events').update({ status: 'results_published' }).eq('id', selectedEventId);
+      
       setSuccess(true);
       setRows(emptyRows());
       setSelectedEventId(null);
       refetchEvents();
+      refetchResults();
+      setSubmitting(false);
     }
   }
 
@@ -117,7 +123,7 @@ export default function AdminResultsPage() {
           Publish Results
         </h1>
         <p className="mt-1 text-sm text-kalika-cream/40">
-          Select a completed event and enter the 1st, 2nd, and 3rd place results
+          Select a pending event and enter the 1st, 2nd, and 3rd place results
         </p>
       </div>
 
@@ -134,11 +140,11 @@ export default function AdminResultsPage() {
           <label className="admin-label">Select Event *</label>
           <select
             value={selectedEventId ?? ''}
-            onChange={(e) => handleSelectEvent(e.target.value ? Number(e.target.value) : null)}
+            onChange={(e) => handleSelectEvent(e.target.value || null)}
             className="admin-input"
           >
-            <option value="">Choose a completed event...</option>
-            {completedEvents.map((ev) => (
+            <option value="">Choose a pending event...</option>
+            {pendingEvents.map((ev) => (
               <option key={ev.id} value={ev.id} disabled={eventsWithResults.has(ev.id)}>
                 {ev.name} ({ev.type}){eventsWithResults.has(ev.id) ? ' — Results already published' : ''}
               </option>
@@ -161,7 +167,7 @@ export default function AdminResultsPage() {
                 Event type: <span className="font-semibold capitalize">{selectedEvent.type}</span>
                 {isGroup && (
                   <span className="ml-2 text-kalika-cream/40">
-                    — Participant name is auto-filled from department
+                    — Student name and year are not required for group events
                   </span>
                 )}
               </p>
@@ -175,24 +181,12 @@ export default function AdminResultsPage() {
                   <div key={row.position} className="rounded-xl border border-kalika-gold/10 bg-kalika-surface p-5">
                     <h3 className="mb-4 text-sm font-semibold text-kalika-cream">{medals[i]}</h3>
                     <div className="grid gap-4 sm:grid-cols-3">
-                      {/* Participant name — disabled for group */}
-                      <div>
-                        <label className="admin-label">Participant Name {!isGroup && '*'}</label>
-                        <input
-                          value={row.participant_name}
-                          onChange={(e) => updateRow(i, 'participant_name', e.target.value)}
-                          disabled={isGroup}
-                          placeholder={isGroup ? 'Auto from dept' : 'Enter name'}
-                          className="admin-input disabled:opacity-40"
-                        />
-                      </div>
-
                       {/* Department */}
                       <div>
                         <label className="admin-label">Department *</label>
                         <select
                           value={row.department_id ?? ''}
-                          onChange={(e) => updateRow(i, 'department_id', e.target.value ? Number(e.target.value) : null)}
+                          onChange={(e) => updateRow(i, 'department_id', e.target.value || null)}
                           className="admin-input"
                         >
                           <option value="">Select dept...</option>
@@ -202,16 +196,27 @@ export default function AdminResultsPage() {
                         </select>
                       </div>
 
-                      {/* Points */}
+                      {/* Student name — disabled for group */}
                       <div>
-                        <label className="admin-label">Points *</label>
+                        <label className="admin-label">Student Name {!isGroup && '*'}</label>
                         <input
-                          type="number"
-                          min={1}
-                          value={row.points || ''}
-                          onChange={(e) => updateRow(i, 'points', Number(e.target.value))}
-                          placeholder="e.g. 10"
-                          className="admin-input"
+                          value={row.student_name}
+                          onChange={(e) => updateRow(i, 'student_name', e.target.value)}
+                          disabled={isGroup}
+                          placeholder={isGroup ? 'N/A for Group' : 'Enter name'}
+                          className="admin-input disabled:opacity-40"
+                        />
+                      </div>
+
+                      {/* Year — disabled for group */}
+                      <div>
+                        <label className="admin-label">Year {!isGroup && '*'}</label>
+                        <input
+                          value={row.year}
+                          onChange={(e) => updateRow(i, 'year', e.target.value)}
+                          disabled={isGroup}
+                          placeholder={isGroup ? 'N/A for Group' : 'e.g. 1st'}
+                          className="admin-input disabled:opacity-40"
                         />
                       </div>
                     </div>

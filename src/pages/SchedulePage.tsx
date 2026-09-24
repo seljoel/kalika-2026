@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin } from 'lucide-react';
-import { useSupabaseQuery } from '../hooks/useSupabase';
+import { useEvents } from '../hooks/useEvents';
 import StatusBadge from '../components/ui/StatusBadge';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import EmptyState from '../components/ui/EmptyState';
@@ -17,12 +17,11 @@ const FEST_DAYS = [
 const typeColors: Record<string, string> = {
   individual: 'border-l-blue-400',
   group: 'border-l-emerald-400',
-  stage: 'border-l-purple-400',
 };
 
 export default function SchedulePage() {
   const [activeDay, setActiveDay] = useState(0);
-  const { data: events, loading, error, refetch } = useSupabaseQuery<Event>('events');
+  const { data: events, loading, error, refetch } = useEvents();
 
   const dayEvents = useMemo(() => {
     const date = FEST_DAYS[activeDay].date;
@@ -75,9 +74,6 @@ export default function SchedulePage() {
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" /> Group
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-purple-400" /> Stage
         </span>
       </div>
 
@@ -133,7 +129,7 @@ export default function SchedulePage() {
                         <span className="rounded border border-kalika-gold/15 bg-kalika-gold/5 px-1.5 py-0.5 text-[10px] font-medium capitalize text-kalika-gold/70">
                           {event.type}
                         </span>
-                        {event.spot_registration && (
+                        {event.spot_registration_available && (
                           <span className="rounded border border-kalika-warmgold/30 bg-kalika-warmgold/5 px-1.5 py-0.5 text-[10px] font-medium text-kalika-warmgold/70">
                             Spot Reg
                           </span>

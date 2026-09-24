@@ -15,8 +15,12 @@ const statusConfig: Record<EventStatus, { label: string; classes: string }> = {
     label: 'Happening Now',
     classes: 'border-green-500/50 text-green-400 bg-green-500/10 animate-pulse-gold',
   },
-  completed: {
-    label: 'Completed',
+  results_pending: {
+    label: 'Results Pending',
+    classes: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
+  },
+  results_published: {
+    label: 'Results Published',
     classes: 'border-kalika-cream/20 text-kalika-cream/50 bg-kalika-cream/5',
   },
 };

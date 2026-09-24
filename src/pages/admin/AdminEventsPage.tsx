@@ -11,7 +11,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
-import { useSupabaseQuery } from '../../hooks/useSupabase';
+import { useEvents } from '../../hooks/useEvents';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import ErrorState from '../../components/ui/ErrorState';
 import EmptyState from '../../components/ui/EmptyState';
@@ -19,7 +19,6 @@ import type { Event, EventFormData, EventType, EventStatus } from '../../types';
 
 const emptyForm: EventFormData = {
   name: '',
-  description: '',
   type: 'individual',
   status: 'upcoming',
   date: '',
@@ -27,23 +26,19 @@ const emptyForm: EventFormData = {
   end_time: '',
   venue: '',
   coordinator_name: '',
-  coordinator_phone: '',
-  rules: '',
-  max_participants: null,
-  spot_registration: false,
-  department_id: null,
+  coordinator_contact: '',
+  guidelines_url: '',
+  spot_registration_available: false,
 };
 
 export default function AdminEventsPage() {
-  const { data: events, loading, error, refetch } = useSupabaseQuery<Event>(
-    'events',
-    '*',
+  const { data: events, loading, error, refetch } = useEvents(
     (q) => (q as any).order('date').order('start_time')
   );
 
   const [search, setSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<EventFormData>(emptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -64,7 +59,6 @@ export default function AdminEventsPage() {
     setEditingId(event.id);
     setForm({
       name: event.name,
-      description: event.description || '',
       type: event.type,
       status: event.status,
       date: event.date,
@@ -72,11 +66,9 @@ export default function AdminEventsPage() {
       end_time: event.end_time || '',
       venue: event.venue,
       coordinator_name: event.coordinator_name || '',
-      coordinator_phone: event.coordinator_phone || '',
-      rules: event.rules || '',
-      max_participants: event.max_participants,
-      spot_registration: event.spot_registration,
-      department_id: event.department_id,
+      coordinator_contact: event.coordinator_contact || '',
+      guidelines_url: event.guidelines_url || '',
+      spot_registration_available: event.spot_registration_available,
     });
     setFormError(null);
     setModalOpen(true);
@@ -89,9 +81,6 @@ export default function AdminEventsPage() {
 
     const payload = {
       ...form,
-      max_participants: form.max_participants || null,
-      department_id: form.department_id || null,
-      rules: form.rules || null,
     };
 
     let err;
@@ -111,12 +100,12 @@ export default function AdminEventsPage() {
   }
 
   async function toggleSpotReg(event: Event) {
-    await supabase.from('events').update({ spot_registration: !event.spot_registration }).eq('id', event.id);
+    await supabase.from('events').update({ spot_registration_available: !event.spot_registration_available }).eq('id', event.id);
     refetch();
   }
 
   async function markCompleted(event: Event) {
-    await supabase.from('events').update({ status: 'completed' as EventStatus }).eq('id', event.id);
+    await supabase.from('events').update({ status: 'results_pending' as EventStatus }).eq('id', event.id);
     refetch();
   }
 
@@ -180,15 +169,16 @@ export default function AdminEventsPage() {
                     {event.type}
                   </span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                      event.status === 'ongoing'
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${event.status === 'ongoing'
                         ? 'bg-green-500/10 text-green-400'
-                        : event.status === 'completed'
-                          ? 'bg-kalika-cream/5 text-kalika-cream/40'
-                          : 'bg-kalika-gold/10 text-kalika-gold'
-                    }`}
+                        : event.status === 'results_pending'
+                          ? 'bg-amber-500/10 text-amber-400'
+                          : event.status === 'results_published'
+                            ? 'bg-kalika-cream/5 text-kalika-cream/40'
+                            : 'bg-kalika-gold/10 text-kalika-gold'
+                      }`}
                   >
-                    {event.status}
+                    {event.status.replace('_', ' ')}
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-kalika-cream/30">
@@ -201,28 +191,27 @@ export default function AdminEventsPage() {
                 {/* Spot reg toggle */}
                 <button
                   onClick={() => toggleSpotReg(event)}
-                  title={event.spot_registration ? 'Disable spot reg' : 'Enable spot reg'}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
-                    event.spot_registration
+                  title={event.spot_registration_available ? 'Disable spot reg' : 'Enable spot reg'}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.spot_registration_available
                       ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
                       : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
-                  }`}
+                    }`}
                 >
-                  {event.spot_registration ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
+                  {event.spot_registration_available ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
                   Spot
                 </button>
 
-                {/* Mark completed */}
-                {event.status !== 'completed' && (
+                {/* Mark completed -> results_pending */}
+                {event.status === 'upcoming' || event.status === 'ongoing' ? (
                   <button
                     onClick={() => markCompleted(event)}
-                    title="Mark as completed"
-                    className="inline-flex items-center gap-1 rounded-lg border border-green-500/20 bg-green-500/5 px-2.5 py-1.5 text-[11px] font-medium text-green-400/70 transition-colors hover:text-green-400"
+                    title="Mark as Results Pending"
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-500/20 bg-amber-500/5 px-2.5 py-1.5 text-[11px] font-medium text-amber-400/70 transition-colors hover:text-amber-400"
                   >
                     <CheckCircle className="h-3.5 w-3.5" />
                     Done
                   </button>
-                )}
+                ) : null}
 
                 <button
                   onClick={() => openEdit(event)}
@@ -246,8 +235,8 @@ export default function AdminEventsPage() {
 
       {/* ═══ Modal ═══ */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-20">
-          <div className="w-full max-w-2xl rounded-2xl border border-kalika-gold/15 bg-kalika-bg p-6 shadow-2xl animate-fadeInUp">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4">
+          <div className="my-auto w-full max-w-2xl rounded-2xl border border-kalika-gold/15 bg-kalika-bg p-6 shadow-2xl animate-fadeInUp max-h-[90vh] overflow-y-auto">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="font-serif text-xl font-bold text-kalika-gold">
                 {editingId ? 'Edit Event' : 'Create Event'}
@@ -275,15 +264,8 @@ export default function AdminEventsPage() {
                   <select value={form.type} onChange={(e) => updateForm('type', e.target.value as EventType)} className="admin-input">
                     <option value="individual">Individual</option>
                     <option value="group">Group</option>
-                    <option value="stage">Stage</option>
                   </select>
                 </div>
-              </div>
-
-              {/* Description */}
-              <div>
-                <label className="admin-label">Description</label>
-                <textarea rows={3} value={form.description} onChange={(e) => updateForm('description', e.target.value)} className="admin-input resize-none" />
               </div>
 
               {/* Row: Date, Start, End */}
@@ -313,7 +295,8 @@ export default function AdminEventsPage() {
                   <select value={form.status} onChange={(e) => updateForm('status', e.target.value as EventStatus)} className="admin-input">
                     <option value="upcoming">Upcoming</option>
                     <option value="ongoing">Ongoing</option>
-                    <option value="completed">Completed</option>
+                    <option value="results_pending">Results Pending</option>
+                    <option value="results_published">Results Published</option>
                   </select>
                 </div>
               </div>
@@ -326,39 +309,27 @@ export default function AdminEventsPage() {
                 </div>
                 <div>
                   <label className="admin-label">Coordinator Phone</label>
-                  <input value={form.coordinator_phone} onChange={(e) => updateForm('coordinator_phone', e.target.value)} className="admin-input" />
+                  <input value={form.coordinator_contact} onChange={(e) => updateForm('coordinator_contact', e.target.value)} className="admin-input" />
                 </div>
               </div>
 
-              {/* Rules */}
+              {/* Guidelines URL */}
               <div>
-                <label className="admin-label">Rules</label>
-                <textarea rows={3} value={form.rules} onChange={(e) => updateForm('rules', e.target.value)} className="admin-input resize-none" />
+                <label className="admin-label">Guidelines URL</label>
+                <input value={form.guidelines_url} onChange={(e) => updateForm('guidelines_url', e.target.value)} className="admin-input" />
               </div>
 
-              {/* Row: Max Participants + Spot Reg */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="admin-label">Max Participants</label>
+              {/* Row: Spot Reg */}
+              <div className="flex items-end">
+                <label className="flex cursor-pointer items-center gap-3">
                   <input
-                    type="number"
-                    min={1}
-                    value={form.max_participants ?? ''}
-                    onChange={(e) => updateForm('max_participants', e.target.value ? Number(e.target.value) : null)}
-                    className="admin-input"
+                    type="checkbox"
+                    checked={form.spot_registration_available}
+                    onChange={(e) => updateForm('spot_registration_available', e.target.checked)}
+                    className="h-4 w-4 rounded border-kalika-gold/30 bg-kalika-bg text-kalika-gold accent-kalika-gold"
                   />
-                </div>
-                <div className="flex items-end">
-                  <label className="flex cursor-pointer items-center gap-3">
-                    <input
-                      type="checkbox"
-                      checked={form.spot_registration}
-                      onChange={(e) => updateForm('spot_registration', e.target.checked)}
-                      className="h-4 w-4 rounded border-kalika-gold/30 bg-kalika-bg text-kalika-gold accent-kalika-gold"
-                    />
-                    <span className="text-sm text-kalika-cream/60">Allow Spot Registration</span>
-                  </label>
-                </div>
+                  <span className="text-sm text-kalika-cream/60">Allow Spot Registration</span>
+                </label>
               </div>
 
               {/* Submit */}

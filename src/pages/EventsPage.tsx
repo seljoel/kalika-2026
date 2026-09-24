@@ -1,15 +1,15 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Filter, Clock, MapPin, X } from 'lucide-react';
-import { useSupabaseQuery } from '../hooks/useSupabase';
+import { useEvents } from '../hooks/useEvents';
 import StatusBadge from '../components/ui/StatusBadge';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
 import type { Event, EventType, EventStatus } from '../types';
 
-const eventTypes: EventType[] = ['individual', 'group', 'stage'];
-const eventStatuses: EventStatus[] = ['upcoming', 'ongoing', 'completed'];
+const eventTypes: EventType[] = ['individual', 'group'];
+const eventStatuses: EventStatus[] = ['upcoming', 'ongoing', 'results_pending', 'results_published'];
 
 export default function EventsPage() {
   const [search, setSearch] = useState('');
@@ -17,7 +17,7 @@ export default function EventsPage() {
   const [statusFilter, setStatusFilter] = useState<EventStatus | null>(null);
   const [spotFilter, setSpotFilter] = useState(false);
 
-  const { data: events, loading, error, refetch } = useSupabaseQuery<Event>('events');
+  const { data: events, loading, error, refetch } = useEvents();
 
   const filtered = useMemo(() => {
     let result = events;
@@ -26,13 +26,12 @@ export default function EventsPage() {
       result = result.filter(
         (e) =>
           e.name.toLowerCase().includes(q) ||
-          e.venue.toLowerCase().includes(q) ||
-          e.description?.toLowerCase().includes(q)
+          e.venue.toLowerCase().includes(q)
       );
     }
     if (typeFilter) result = result.filter((e) => e.type === typeFilter);
     if (statusFilter) result = result.filter((e) => e.status === statusFilter);
-    if (spotFilter) result = result.filter((e) => e.spot_registration);
+    if (spotFilter) result = result.filter((e) => e.spot_registration_available);
 
     return result.sort((a, b) => `${a.date}${a.start_time}`.localeCompare(`${b.date}${b.start_time}`));
   }, [events, search, typeFilter, statusFilter, spotFilter]);
@@ -100,7 +99,7 @@ export default function EventsPage() {
                   : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
               }`}
             >
-              {status}
+              {status.replace('_', ' ')}
             </button>
           ))}
 
@@ -123,8 +122,7 @@ export default function EventsPage() {
               onClick={clearFilters}
               className="inline-flex items-center gap-1 rounded-full border border-red-500/20 bg-red-500/5 px-3 py-1.5 text-xs font-medium text-red-400 transition-colors hover:bg-red-500/10"
             >
-              <X className="h-3 w-3" />
-              Clear
+              <X className="h-3 w-3" /> Clear
             </button>
           )}
         </div>
@@ -160,12 +158,7 @@ export default function EventsPage() {
                     {event.type}
                   </span>
                 </div>
-                <StatusBadge status={event.status} spotRegistration={event.spot_registration} className="mb-3" />
-                {event.description && (
-                  <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-kalika-cream/40">
-                    {event.description}
-                  </p>
-                )}
+                <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} className="mb-3" />
                 <div className="mt-auto flex flex-wrap items-center gap-3 text-xs text-kalika-cream/40">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" />

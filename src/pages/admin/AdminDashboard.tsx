@@ -7,12 +7,13 @@ import {
   ArrowRight,
   Clock,
 } from 'lucide-react';
+import { useEvents } from '../../hooks/useEvents';
 import { useSupabaseQuery } from '../../hooks/useSupabase';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import type { Event, Announcement } from '../../types';
 
 export default function AdminDashboard() {
-  const { data: events, loading: evLoading } = useSupabaseQuery<Event>('events');
+  const { data: events, loading: evLoading } = useEvents();
   const { data: announcements, loading: annLoading } = useSupabaseQuery<Announcement>(
     'announcements',
     '*',
@@ -23,7 +24,7 @@ export default function AdminDashboard() {
 
   // Compute stats
   const totalEvents = events.length;
-  const completedWithoutResults = events.filter((e) => e.status === 'completed').length;
+  const completedWithoutResults = events.filter((e) => e.status === 'results_pending' || e.status === 'results_published').length;
   const activeAnnouncements = announcements.length;
 
   if (loading) return <LoadingSpinner message="Loading dashboard..." />;
@@ -37,7 +38,7 @@ export default function AdminDashboard() {
       to: '/admin/events',
     },
     {
-      label: 'Completed Events',
+      label: 'Events Done',
       value: completedWithoutResults,
       icon: Trophy,
       color: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
