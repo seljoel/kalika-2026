@@ -49,14 +49,13 @@ export default function AdminLayout() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-kalika-gold/10 bg-kalika-surface transition-transform lg:static lg:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-kalika-gold/10 bg-kalika-surface transition-transform lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         {/* Logo */}
         <div className="flex h-16 items-center justify-between border-b border-kalika-gold/10 px-5">
-          <Link to="/admin" className="flex items-center gap-2" onClick={() => setSidebarOpen(false)}>
-            <span className="font-serif text-lg font-bold text-kalika-gold">KALIKA</span>
+          <Link to="/admin" className="flex items-end gap-2" onClick={() => setSidebarOpen(false)}>
+            <img src="/logo-simple.png" alt="Kalika logo" className='h-8' />
             <span className="rounded border border-kalika-crimson/40 bg-kalika-crimson/20 px-1.5 py-0.5 text-[9px] font-bold text-kalika-cream/80">
               ADMIN
             </span>
@@ -76,11 +75,10 @@ export default function AdminLayout() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setSidebarOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-kalika-gold/10 text-kalika-gold'
-                    : 'text-kalika-cream/50 hover:bg-kalika-cream/5 hover:text-kalika-cream'
-                }`}
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${active
+                  ? 'bg-kalika-gold/10 text-kalika-gold'
+                  : 'text-kalika-cream/50 hover:bg-kalika-cream/5 hover:text-kalika-cream'
+                  }`}
               >
                 <Icon className="h-4.5 w-4.5 shrink-0" />
                 {item.label}
@@ -120,7 +118,7 @@ export default function AdminLayout() {
           <button onClick={() => setSidebarOpen(true)} className="text-kalika-cream/60">
             <Menu className="h-6 w-6" />
           </button>
-          <span className="font-serif text-lg font-bold text-kalika-gold">KALIKA ADMIN</span>
+          <img src="/logo-simple.png" alt="Kalika logo" className='h-8' />
         </header>
 
         {/* Page content */}
