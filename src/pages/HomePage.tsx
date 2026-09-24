@@ -15,7 +15,7 @@ import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ErrorState from '../components/ui/ErrorState';
 import { useEvents } from '../hooks/useEvents';
 import { useSupabaseQuery } from '../hooks/useSupabase';
-import type { Announcement, LeaderboardSummary } from '../types';
+import type { Announcement, LeaderboardSummary, Event } from '../types';
 
 /* ─── Section wrapper ─── */
 function Section({
@@ -244,24 +244,22 @@ export default function HomePage() {
               {announcements.map((ann) => (
                 <div
                   key={ann.id}
-                  className={`rounded-xl border p-5 transition-colors ${
-                    ann.priority === 'urgent'
+                  className={`rounded-xl border p-5 transition-colors ${ann.priority === 'urgent'
                       ? 'border-red-500/30 bg-red-500/5'
                       : ann.priority === 'important'
                         ? 'border-kalika-gold/30 bg-kalika-gold/5'
                         : 'border-kalika-gold/10 bg-kalika-surface'
-                  }`}
+                    }`}
                 >
                   <div className="mb-1 flex items-center gap-2">
                     {ann.is_pinned && <Star className="h-3.5 w-3.5 fill-kalika-gold text-kalika-gold" />}
                     <h3 className="font-semibold text-kalika-cream">{ann.title}</h3>
                     {ann.priority !== 'normal' && (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                          ann.priority === 'urgent'
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent'
                             ? 'bg-red-500/10 text-red-400'
                             : 'bg-kalika-gold/10 text-kalika-gold'
-                        }`}
+                          }`}
                       >
                         {ann.priority}
                       </span>
@@ -304,15 +302,14 @@ export default function HomePage() {
               >
                 {/* Rank */}
                 <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold ${
-                    i === 0
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold ${i === 0
                       ? 'bg-yellow-500/15 text-yellow-400'
                       : i === 1
                         ? 'bg-gray-300/10 text-gray-300'
                         : i === 2
                           ? 'bg-amber-700/15 text-amber-600'
                           : 'bg-kalika-cream/5 text-kalika-cream/40'
-                  }`}
+                    }`}
                 >
                   {i + 1}
                 </div>
