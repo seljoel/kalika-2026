@@ -1,21 +1,20 @@
-import { Link } from 'react-router-dom';
 import {
-  CalendarDays,
-  Users,
-  Trophy,
   ArrowRight,
-  Sparkles,
-  MapPin,
+  CalendarDays,
   Clock,
+  MapPin,
   Star,
+  Trophy,
+  Users
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import CountdownTimer, { useFestPhase } from '../components/ui/CountdownTimer';
-import StatusBadge from '../components/ui/StatusBadge';
-import LoadingSpinner from '../components/ui/LoadingSpinner';
 import ErrorState from '../components/ui/ErrorState';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
+import StatusBadge from '../components/ui/StatusBadge';
 import { useEvents } from '../hooks/useEvents';
 import { useSupabaseQuery } from '../hooks/useSupabase';
-import type { Announcement, LeaderboardSummary, Event } from '../types';
+import type { Announcement, Event, LeaderboardSummary } from '../types';
 
 /* ─── Section wrapper ─── */
 function Section({
@@ -119,7 +118,7 @@ export default function HomePage() {
   return (
     <div>
       {/* ═══ HERO ═══ */}
-      <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-4 text-center">
+      <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-4 text-center select-none">
         {/* Background effects */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(101,20,20,0.3)_0%,_transparent_70%)]" />
@@ -148,7 +147,7 @@ export default function HomePage() {
           <p className="mb-2 font-serif text-2xl font-semibold text-kalika-cream/80 sm:text-3xl">
             2026
           </p> */}
-          <p className="mx-auto mb-10 max-w-lg text-sm text-kalika-cream/40 sm:text-lg">
+          <p className="mx-auto mb-10 max-w-lg text-sm text-kalika-cream/70 sm:text-lg">
             {heroSubtitle}
           </p>
 

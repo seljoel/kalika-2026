@@ -49,7 +49,7 @@ function FlipUnit({ value, label }: { value: number; label: string }) {
         {/* split line */}
         <div className="absolute left-0 right-0 top-1/2 h-px bg-kalika-bg/50" />
       </div>
-      <span className="mt-2 text-[9px] font-medium uppercase tracking-widest text-kalika-cream/40 sm:text-xs">
+      <span className="mt-2 text-[9px] font-medium uppercase tracking-widest text-kalika-gold sm:text-xs">
         {label}
       </span>
     </div>
