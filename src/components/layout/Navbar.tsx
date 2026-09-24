@@ -22,12 +22,14 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group" onClick={() => setMobileOpen(false)}>
-          <span className="font-serif text-xl font-bold tracking-wider text-kalika-gold transition-colors group-hover:text-kalika-cream sm:text-2xl">
+          <img src="/pragathi-white-compressed.png" alt="Pragathi logo" className='h-10' />
+          <img src="/logo-simple.png" alt="Kalika logo" className='h-10' />
+          {/* <span className="font-serif text-xl font-bold tracking-wider text-kalika-gold transition-colors group-hover:text-kalika-cream sm:text-2xl">
             KALIKA
           </span>
           <span className="hidden rounded border border-kalika-gold/30 bg-kalika-gold/10 px-1.5 py-0.5 text-[10px] font-semibold text-kalika-gold sm:inline-block">
             2026
-          </span>
+          </span> */}
         </Link>
 
         {/* Desktop links */}
@@ -40,11 +42,10 @@ export default function Navbar() {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'text-kalika-gold'
-                    : 'text-kalika-cream/60 hover:text-kalika-cream'
-                }`}
+                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                  ? 'text-kalika-gold'
+                  : 'text-kalika-cream/60 hover:text-kalika-cream'
+                  }`}
               >
                 {link.label}
                 {isActive && (
@@ -78,11 +79,10 @@ export default function Navbar() {
                   key={link.to}
                   to={link.to}
                   onClick={() => setMobileOpen(false)}
-                  className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-kalika-gold/10 text-kalika-gold'
-                      : 'text-kalika-cream/60 hover:bg-kalika-surface hover:text-kalika-cream'
-                  }`}
+                  className={`block rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${isActive
+                    ? 'bg-kalika-gold/10 text-kalika-gold'
+                    : 'text-kalika-cream/60 hover:bg-kalika-surface hover:text-kalika-cream'
+                    }`}
                 >
                   {link.label}
                 </Link>

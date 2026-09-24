@@ -127,9 +127,15 @@ export default function HomePage() {
           <div className="absolute bottom-1/4 right-1/4 h-64 w-64 rounded-full bg-kalika-gold/5 blur-[100px]" />
         </div>
 
+        <div className='h-screen w-auto absolute opacity-15'>
+          <img src="/kathakali.png" alt="Kadhakali" className="w-full h-full object-cover object-center" />
+        </div>
+
         {/* Content */}
         <div className="relative z-10 animate-fadeInUp">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-kalika-gold/20 bg-kalika-gold/5 px-4 py-1.5">
+          <img src="./logo-with-subtext.png" alt="Kalika logo" className='w-full mb-6' />
+
+          {/* <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-kalika-gold/20 bg-kalika-gold/5 px-4 py-1.5">
             <Sparkles className="h-4 w-4 text-kalika-gold" />
             <span className="text-xs font-medium tracking-wider text-kalika-gold">
               ARTS FESTIVAL • TKM COLLEGE OF ENGINEERING
@@ -141,7 +147,7 @@ export default function HomePage() {
           </h1>
           <p className="mb-2 font-serif text-2xl font-semibold text-kalika-cream/80 sm:text-3xl">
             2026
-          </p>
+          </p> */}
           <p className="mx-auto mb-10 max-w-lg text-sm text-kalika-cream/40 sm:text-lg">
             {heroSubtitle}
           </p>
@@ -245,10 +251,10 @@ export default function HomePage() {
                 <div
                   key={ann.id}
                   className={`rounded-xl border p-5 transition-colors ${ann.priority === 'urgent'
-                      ? 'border-red-500/30 bg-red-500/5'
-                      : ann.priority === 'important'
-                        ? 'border-kalika-gold/30 bg-kalika-gold/5'
-                        : 'border-kalika-gold/10 bg-kalika-surface'
+                    ? 'border-red-500/30 bg-red-500/5'
+                    : ann.priority === 'important'
+                      ? 'border-kalika-gold/30 bg-kalika-gold/5'
+                      : 'border-kalika-gold/10 bg-kalika-surface'
                     }`}
                 >
                   <div className="mb-1 flex items-center gap-2">
@@ -257,8 +263,8 @@ export default function HomePage() {
                     {ann.priority !== 'normal' && (
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent'
-                            ? 'bg-red-500/10 text-red-400'
-                            : 'bg-kalika-gold/10 text-kalika-gold'
+                          ? 'bg-red-500/10 text-red-400'
+                          : 'bg-kalika-gold/10 text-kalika-gold'
                           }`}
                       >
                         {ann.priority}
@@ -303,12 +309,12 @@ export default function HomePage() {
                 {/* Rank */}
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold ${i === 0
-                      ? 'bg-yellow-500/15 text-yellow-400'
-                      : i === 1
-                        ? 'bg-gray-300/10 text-gray-300'
-                        : i === 2
-                          ? 'bg-amber-700/15 text-amber-600'
-                          : 'bg-kalika-cream/5 text-kalika-cream/40'
+                    ? 'bg-yellow-500/15 text-yellow-400'
+                    : i === 1
+                      ? 'bg-gray-300/10 text-gray-300'
+                      : i === 2
+                        ? 'bg-amber-700/15 text-amber-600'
+                        : 'bg-kalika-cream/5 text-kalika-cream/40'
                     }`}
                 >
                   {i + 1}
