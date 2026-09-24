@@ -34,9 +34,19 @@ export default function SchedulePage() {
   const grouped = useMemo(() => {
     const map = new Map<string, Event[]>();
     dayEvents.forEach((e) => {
-      const time = e.start_time?.slice(0, 5) || 'TBD';
-      if (!map.has(time)) map.set(time, []);
-      map.get(time)!.push(e);
+      let displayTime = e.start_time || "TBD"
+      if (displayTime !== "TBD") {
+        const parsedTime = e.start_time.split(":").slice(0, 2).map((x) => Number(x));
+        let suffix = "AM"
+        if (parsedTime[0] > 12) {
+          suffix = "PM"
+          parsedTime[0] -= 12;
+        }
+        displayTime = `${parsedTime[0].toString().padStart(2, "0")}:${parsedTime[1].toString().padStart(2, "0")} ${suffix}`
+      }
+
+      if (!map.has(displayTime)) map.set(displayTime, []);
+      map.get(displayTime)!.push(e);
     });
     return Array.from(map.entries());
   }, [dayEvents]);
@@ -55,11 +65,10 @@ export default function SchedulePage() {
           <button
             key={day.date}
             onClick={() => setActiveDay(i)}
-            className={`flex-1 rounded-xl border py-3 text-center transition-all sm:flex-none sm:px-8 ${
-              activeDay === i
-                ? 'border-kalika-gold/40 bg-kalika-gold/10 text-kalika-gold shadow-lg shadow-kalika-gold/5'
-                : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/20 hover:text-kalika-cream'
-            }`}
+            className={`flex-1 rounded-xl border py-3 text-center transition-all sm:flex-none sm:px-8 ${activeDay === i
+              ? 'border-kalika-gold/40 bg-kalika-gold/10 text-kalika-gold shadow-lg shadow-kalika-gold/5'
+              : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/20 hover:text-kalika-cream'
+              }`}
           >
             <span className="block text-[10px] font-medium uppercase tracking-widest opacity-60">{day.label}</span>
             <span className="block text-sm font-semibold">{day.title}</span>
@@ -93,9 +102,10 @@ export default function SchedulePage() {
             {grouped.map(([time, evts], groupIdx) => (
               <div key={time} className="relative flex gap-4 sm:gap-6">
                 {/* Time marker */}
-                <div className="relative z-10 flex w-[60px] shrink-0 flex-col items-center sm:w-[80px]">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-kalika-gold/20 bg-kalika-surface font-mono text-xs font-semibold text-kalika-gold sm:h-12 sm:w-12 sm:text-sm">
-                    {time}
+                <div className="relative z-10 flex w-[70px] shrink-0 flex-col items-center sm:w-[80px]">
+                  <div className="w-full rounded-lg border border-kalika-gold/20 bg-kalika-surface text-center sm:text-right text-kalika-gold px-3 py-2">
+                    <div className='font-bold text-base'>{time.split(" ")[0]}</div>
+                    <div className='text-xs'>{time.split(" ")[1]}</div>
                   </div>
                   {groupIdx < grouped.length - 1 && (
                     <div className="flex-1" />
