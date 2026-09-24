@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const FEST_START = new Date('2026-09-25T09:00:00+05:30').getTime();
+const FEST_START = new Date('2026-09-25T14:30:00+05:30').getTime();
 const FEST_END = new Date('2026-09-27T22:00:00+05:30').getTime();
 
 type FestPhase = 'pre' | 'live' | 'post';
