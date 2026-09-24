@@ -66,16 +66,7 @@ export default function ContactPage() {
 
           {/* Map embed placeholder */}
           <div className="mt-4 overflow-hidden rounded-xl border border-kalika-gold/10">
-            <iframe
-              title="TKM College of Engineering Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3938.4!2d76.6!3d8.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fcf!2sTKM+College+of+Engineering!5e0!3m2!1sen!2sin!4v1"
-              width="100%"
-              height="220"
-              style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg)' }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.260547565071!2d76.62936257477466!3d8.914192790776035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fd3036020df5%3A0xc3c1007e5232dc27!2sTKM%20College%20of%20Engineering!5e1!3m2!1sen!2sin!4v1790252491421!5m2!1sen!2sin" width="600" height="250" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
 
@@ -119,9 +110,8 @@ export default function ContactPage() {
             </p>
             <div className="flex gap-3">
               {[
-                { label: 'Instagram', href: 'https://instagram.com' },
-                { label: 'YouTube', href: 'https://youtube.com' },
-                { label: 'WhatsApp', href: 'https://wa.me/' },
+                { label: 'Instagram', href: 'https://instagram.com/kalika.tkmce' },
+                { label: 'WhatsApp', href: 'https://whatsapp.com/channel' },
               ].map((social) => (
                 <a
                   key={social.label}
