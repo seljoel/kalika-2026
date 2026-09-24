@@ -2,22 +2,22 @@ import { MapPin, Phone, Mail, Globe, Clock } from 'lucide-react';
 
 const contacts = [
   {
-    role: 'General Convenor',
-    name: 'Arts Club Secretary',
-    phone: '+91 XXXXX XXXXX',
-    email: 'kalika@tkmce.ac.in',
+    role: 'Arts Club Secretary',
+    name: 'Sree Vismay Ratheesh R P',
+    phone: '+91 8590035901',
+    email: 'itssreevismay@gmail.com',
   },
   {
     role: 'Student Coordinator',
-    name: 'Student Coordinator',
-    phone: '+91 XXXXX XXXXX',
-    email: 'studentcoordinator@tkmce.ac.in',
+    name: 'Devna M Lal',
+    phone: '+91 8921595525',
+    email: 'devnalal6@gmail.com',
   },
   {
-    role: 'Faculty Advisor',
-    name: 'Faculty Advisor',
-    phone: '+91 XXXXX XXXXX',
-    email: 'advisor@tkmce.ac.in',
+    role: 'Student Coordinator',
+    name: 'Ramjith Mangalath',
+    phone: '+91 9188145715',
+    email: 'studentcoordinator@tkmce.ac.in',
   },
 ];
 
@@ -111,7 +111,7 @@ export default function ContactPage() {
             <div className="flex gap-3">
               {[
                 { label: 'Instagram', href: 'https://instagram.com/kalika.tkmce' },
-                { label: 'WhatsApp', href: 'https://whatsapp.com/channel' },
+                
               ].map((social) => (
                 <a
                   key={social.label}
