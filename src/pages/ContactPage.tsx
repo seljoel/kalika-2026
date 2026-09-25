@@ -5,19 +5,19 @@ const contacts = [
     role: 'Arts Club Secretary',
     name: 'Sree Vismay Ratheesh R P',
     phone: '+91 8590035901',
-    email: 'itssreevismay@gmail.com',
+    email: 'programcommittee@tkmce.ac.in',
   },
   {
     role: 'Student Coordinator',
     name: 'Devna M Lal',
     phone: '+91 8921595525',
-    email: 'devnalal6@gmail.com',
+    email: 'programcommittee@tkmce.ac.in',
   },
   {
     role: 'Student Coordinator',
     name: 'Ramjith Mangalath',
     phone: '+91 9188145715',
-    email: 'ramjithmangalath@gmail.com',
+    email: 'programcommittee@tkmce.ac.in',
   },
 ];
 
