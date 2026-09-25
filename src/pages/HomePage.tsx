@@ -287,6 +287,45 @@ export default function HomePage() {
         </Section>
       </section>
 
+      <section style={{ fontFamily: "Noto Serif Malayalam" }} className='bg-kalika-surface/50 w-full min-h-screen flex flex-col justify-center'>
+        <div
+          className="absolute left-0 h-screen w-auto -translate-x-1/2 opacity-5
+             [mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]
+             [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]"
+        >
+          <img
+            src="/kathakali.png"
+            alt="Kathakali"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        <div className="py-10 px-10 space-y-6 max-w-2xl mx-auto">
+          <h2 className="text-2xl font-medium text-kalika-gold sm:text-3xl">
+            ആർട്സ് ക്ലബ്ബ് സെക്രട്ടറിയുടെ സന്ദേശം
+          </h2>
+
+          <p>പ്രിയ സുഹൃത്തുക്കളെ,</p>
+
+          <p>കല എന്നത് വെറുമൊരു വിനോദമല്ല, മറിച്ച് വാക്കുകൾക്ക് വഴങ്ങാത്ത അനുഭവങ്ങൾക്ക് രൂപം നൽകുന്ന തീക്ഷ്ണമായൊരു ആവിഷ്‌കാരവും അനീതികൾക്കെതിരെയുള്ള അതിശക്തമായ വിപ്ലവത്തിന്റെ ശബ്ദവുമാണ്. <span className='text-kalika-gold text-xl font-semibold'>&ldquo;കലിക&rdquo;</span>-യിലേക്ക് നമ്മൾ കാൽവെക്കുമ്പോൾ, വിരിയാൻ കാത്തുനിൽക്കുന്ന ഒരു പൂമൊട്ടിന്റെ ശാന്തതയ്ക്കപ്പുറം വ്യവസ്ഥിതികളെ ചോദ്യം ചെയ്യുന്ന വലിയൊരു മാറ്റത്തിന്റെ കൊടുങ്കാറ്റായി മാറാൻ നമ്മുടെ കലയ്ക്ക് സാധിക്കണം. നമ്മുടെ ഈ കാമ്പസ് വേദികൾ നിങ്ങളുടെ സർഗ്ഗാത്മകത അതിരുകൾ ലംഘിക്കുന്ന ഇടങ്ങളായി മാറട്ടെ എന്ന് ആശംസിച്ചുകൊണ്ടും, ഉള്ളിലെ കലയെ ജ്വലിപ്പിച്ചു നിർത്താൻ ആഹ്വാനം ചെയ്തുകൊണ്ടും കലോത്സവത്തിൽ മാറ്റുരയ്ക്കുന്ന എല്ലാ പ്രിയപ്പെട്ട മത്സരാർത്ഥികൾക്കും ഹൃദയം നിറഞ്ഞ വിജയാശംസകൾ നേരുന്നു!
+          </p>
+
+          {/* <p><span className='text-kalika-gold text-xl font-semibold'>&ldquo;കലിക&rdquo;</span> എന്ന പേര് ഈ ആശയത്തെ അത്രമേൽ മനോഹരമായി ഉൾക്കൊള്ളുന്നുണ്ട്. വിരിയാൻ കാത്തുനിൽക്കുന്ന ഒരു തളിർ പൂമൊട്ടിന്റെ സൗമ്യതയാണ് ആ പേരിനുള്ളത്. കലയെപ്പോലെ തന്നെ തികച്ചും ശാന്തമായി അത് മിഴിതുറക്കുന്നു. എന്നാൽ, ആ മൃദുത്വത്തിനപ്പുറം വലിയൊരു മാറ്റത്തിന്റെ കൊടുങ്കാറ്റാകാൻ പോന്ന ശക്തമായൊരു മറുരൂപം അതിനുള്ളിലുണ്ട്. മണ്ണുതുരന്ന് ഒരു പുതിയ വസന്തം തീർക്കാൻ ഒരു പൂമൊട്ടിനാകുമെങ്കിൽ, വ്യവസ്ഥിതികളെ ചോദ്യം ചെയ്യുന്ന വലിയൊരു വിപ്ലവത്തിന് തുടക്കമിടാൻ നമ്മുടെ കലയ്ക്കും സാധിക്കും.</p> */}
+
+          {/* <p>നമ്മുടെ ഈ കാമ്പസ് വേദികൾ നിങ്ങളുടെ സർഗ്ഗാത്മകത അതിരുകൾ ലംഘിക്കുന്ന ഇടങ്ങളായി മാറട്ടെ. കലോത്സവത്തിൽ മാറ്റുരയ്ക്കാൻ എത്തിയ എന്റെ പ്രിയപ്പെട്ട എല്ലാ മത്സരാർത്ഥികൾക്കും ഹൃദയം നിറഞ്ഞ വിജയാശംസകൾ നേരുന്നു. നിങ്ങളുടെ ഉള്ളിലെ കല ഇവിടെ ജ്വലിച്ചു നിൽക്കട്ടെ!</p> */}
+
+
+          <div className='space-y-0.5 text-right'>
+            <p className='mb-3 italic'>സ്നേഹത്തോടെ,</p>
+
+            <p className='font-medium'>ശ്രീ വിസ്മയ് രതീഷ് ആർ. പി.</p>
+            <p className='font-medium'>ആർട്സ് ക്ലബ്ബ് സെക്രട്ടറി</p>
+            <p className='font-medium'>പ്രഗതി കോളേജ് യൂണിയൻ</p>
+            <p className='font-medium'>കലിക 2026</p>
+          </div>
+        </div>
+      </section>
+
       {/* ═══ LEADERBOARD PREVIEW ═══ */}
       <Section
         title="Leaderboard"
