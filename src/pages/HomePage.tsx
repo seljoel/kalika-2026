@@ -55,25 +55,33 @@ function EventCard({ event }: { event: Event }) {
   return (
     <Link
       to={`/events/${event.id}`}
-      className="group flex flex-col rounded-xl border border-kalika-gold/10 bg-kalika-surface p-5 transition-all hover:border-kalika-gold/30 hover:shadow-lg hover:shadow-kalika-gold/5"
+      className="group flex min-w-0 w-full flex-col rounded-xl border border-kalika-gold/10 bg-kalika-surface p-5 transition-all hover:border-kalika-gold/30 hover:shadow-lg hover:shadow-kalika-gold/5"
     >
-      <div className="mb-3 flex items-start justify-between gap-2">
-        <h3 className="font-serif text-lg font-semibold text-kalika-cream transition-colors group-hover:text-kalika-gold">
+      <div className="mb-3 flex min-w-0 items-start justify-between gap-2">
+        <h3 className="min-w-0 flex-1 break-words font-serif text-lg font-semibold leading-snug text-kalika-cream transition-colors group-hover:text-kalika-gold">
           {event.name}
         </h3>
+
         <span className="shrink-0 rounded-md border border-kalika-gold/20 bg-kalika-gold/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-kalika-gold">
           {event.type}
         </span>
       </div>
-      <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} className="mb-3" />
-      <div className="mt-auto flex flex-wrap items-center gap-3 text-xs text-kalika-cream/40">
-        <span className="flex items-center gap-1">
-          <Clock className="h-3.5 w-3.5" />
+
+      <StatusBadge
+        status={event.status}
+        spotRegistration={event.spot_registration_available}
+        className="mb-3"
+      />
+
+      <div className="mt-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-xs text-kalika-cream/40">
+        <span className="flex shrink-0 items-center gap-1">
+          <Clock className="h-3.5 w-3.5 shrink-0" />
           {event.start_time?.slice(0, 5)} – {event.end_time?.slice(0, 5)}
         </span>
-        <span className="flex items-center gap-1">
-          <MapPin className="h-3.5 w-3.5" />
-          {event.venue}
+
+        <span className="flex min-w-0 items-center gap-1">
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
+          <span className="min-w-0 break-words">{event.venue}</span>
         </span>
       </div>
     </Link>
@@ -209,7 +217,7 @@ export default function HomePage() {
         <>
           {ongoingEvents.length > 0 && (
             <Section title="Happening Now" subtitle="Live events at the fest">
-              <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="stagger grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {ongoingEvents.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
@@ -217,14 +225,13 @@ export default function HomePage() {
             </Section>
           )}
 
-          {/* ═══ UP NEXT ═══ */}
           {upcomingEvents.length > 0 && (
             <Section
               title="Up Next"
               subtitle="Coming up soon"
               action={{ to: '/events', label: 'View All Events' }}
             >
-              <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="stagger grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {upcomingEvents.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
@@ -287,41 +294,59 @@ export default function HomePage() {
         </Section>
       </section>
 
-      <section style={{ fontFamily: "Noto Serif Malayalam" }} className='bg-kalika-surface/50 w-full min-h-screen flex flex-col justify-center'>
+      <section
+        style={{ fontFamily: "Noto Serif Malayalam" }}
+        className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-kalika-surface/50"
+      >
+        {/* Background Kathakali */}
         <div
-          className="absolute left-0 h-screen w-auto -translate-x-1/2 opacity-5
-             [mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]
-             [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]"
+          className="pointer-events-none absolute left-0 top-0 h-full w-auto -translate-x-1/2 opacity-5
+      [mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]
+      [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]"
         >
           <img
             src="/kathakali.png"
-            alt="Kathakali"
+            alt=""
             className="h-full w-full object-cover object-center"
           />
         </div>
 
-        <div className="py-10 px-10 space-y-6 max-w-2xl mx-auto">
-          <h2 className="text-2xl font-medium text-kalika-gold sm:text-3xl">
+        {/* Content */}
+        <div
+          className="relative mx-auto w-full max-w-2xl min-w-0 space-y-6 px-5 py-10 sm:px-8"
+          style={{ overflowWrap: "anywhere" }}
+        >
+          <h2 className="text-2xl font-medium leading-relaxed text-kalika-gold sm:text-3xl">
             ആർട്സ് ക്ലബ്ബ് സെക്രട്ടറിയുടെ സന്ദേശം
           </h2>
 
-          <p>പ്രിയ സുഹൃത്തുക്കളെ,</p>
-
-          <p>കല എന്നത് വെറുമൊരു വിനോദമല്ല, മറിച്ച് വാക്കുകൾക്ക് വഴങ്ങാത്ത അനുഭവങ്ങൾക്ക് രൂപം നൽകുന്ന തീക്ഷ്ണമായൊരു ആവിഷ്‌കാരവും അനീതികൾക്കെതിരെയുള്ള അതിശക്തമായ വിപ്ലവത്തിന്റെ ശബ്ദവുമാണ്. <span className='text-kalika-gold text-xl font-semibold'>&ldquo;കലിക&rdquo;</span>-യിലേക്ക് നമ്മൾ കാൽവെക്കുമ്പോൾ, വിരിയാൻ കാത്തുനിൽക്കുന്ന ഒരു പൂമൊട്ടിന്റെ ശാന്തതയ്ക്കപ്പുറം വ്യവസ്ഥിതികളെ ചോദ്യം ചെയ്യുന്ന വലിയൊരു മാറ്റത്തിന്റെ കൊടുങ്കാറ്റായി മാറാൻ നമ്മുടെ കലയ്ക്ക് സാധിക്കണം. നമ്മുടെ ഈ കാമ്പസ് വേദികൾ നിങ്ങളുടെ സർഗ്ഗാത്മകത അതിരുകൾ ലംഘിക്കുന്ന ഇടങ്ങളായി മാറട്ടെ എന്ന് ആശംസിച്ചുകൊണ്ടും, ഉള്ളിലെ കലയെ ജ്വലിപ്പിച്ചു നിർത്താൻ ആഹ്വാനം ചെയ്തുകൊണ്ടും കലോത്സവത്തിൽ മാറ്റുരയ്ക്കുന്ന എല്ലാ പ്രിയപ്പെട്ട മത്സരാർത്ഥികൾക്കും ഹൃദയം നിറഞ്ഞ വിജയാശംസകൾ നേരുന്നു!
+          <p className="break-words text-base leading-relaxed">
+            പ്രിയ സുഹൃത്തുക്കളെ,
           </p>
 
-          {/* <p><span className='text-kalika-gold text-xl font-semibold'>&ldquo;കലിക&rdquo;</span> എന്ന പേര് ഈ ആശയത്തെ അത്രമേൽ മനോഹരമായി ഉൾക്കൊള്ളുന്നുണ്ട്. വിരിയാൻ കാത്തുനിൽക്കുന്ന ഒരു തളിർ പൂമൊട്ടിന്റെ സൗമ്യതയാണ് ആ പേരിനുള്ളത്. കലയെപ്പോലെ തന്നെ തികച്ചും ശാന്തമായി അത് മിഴിതുറക്കുന്നു. എന്നാൽ, ആ മൃദുത്വത്തിനപ്പുറം വലിയൊരു മാറ്റത്തിന്റെ കൊടുങ്കാറ്റാകാൻ പോന്ന ശക്തമായൊരു മറുരൂപം അതിനുള്ളിലുണ്ട്. മണ്ണുതുരന്ന് ഒരു പുതിയ വസന്തം തീർക്കാൻ ഒരു പൂമൊട്ടിനാകുമെങ്കിൽ, വ്യവസ്ഥിതികളെ ചോദ്യം ചെയ്യുന്ന വലിയൊരു വിപ്ലവത്തിന് തുടക്കമിടാൻ നമ്മുടെ കലയ്ക്കും സാധിക്കും.</p> */}
+          <p className="break-words text-base leading-relaxed">
+            കല എന്നത് വെറുമൊരു വിനോദമല്ല, മറിച്ച് വാക്കുകൾക്ക് വഴങ്ങാത്ത
+            അനുഭവങ്ങൾക്ക് രൂപം നൽകുന്ന തീക്ഷ്ണമായൊരു ആവിഷ്‌കാരവും അനീതികൾക്കെതിരെയുള്ള
+            അതിശക്തമായ വിപ്ലവത്തിന്റെ ശബ്ദവുമാണ്.{" "}
+            <span className="text-xl font-semibold text-kalika-gold">
+              &ldquo;കലിക&rdquo;
+            </span>
+            -യിലേക്ക് നമ്മൾ കാൽവെക്കുമ്പോൾ, വിരിയാൻ കാത്തുനിൽക്കുന്ന ഒരു പൂമൊട്ടിന്റെ
+            ശാന്തതയ്ക്കപ്പുറം വ്യവസ്ഥിതികളെ ചോദ്യം ചെയ്യുന്ന വലിയൊരു മാറ്റത്തിന്റെ
+            കൊടുങ്കാറ്റായി മാറാൻ നമ്മുടെ കലയ്ക്ക് സാധിക്കണം. നമ്മുടെ ഈ കാമ്പസ് വേദികൾ
+            നിങ്ങളുടെ സർഗ്ഗാത്മകത അതിരുകൾ ലംഘിക്കുന്ന ഇടങ്ങളായി മാറട്ടെ എന്ന്
+            ആശംസിച്ചുകൊണ്ടും, ഉള്ളിലെ കലയെ ജ്വലിപ്പിച്ചു നിർത്താൻ ആഹ്വാനം ചെയ്തുകൊണ്ടും
+            കലോത്സവത്തിൽ മാറ്റുരയ്ക്കുന്ന എല്ലാ പ്രിയപ്പെട്ട മത്സരാർത്ഥികൾക്കും ഹൃദയം
+            നിറഞ്ഞ വിജയാശംസകൾ നേരുന്നു!
+          </p>
 
-          {/* <p>നമ്മുടെ ഈ കാമ്പസ് വേദികൾ നിങ്ങളുടെ സർഗ്ഗാത്മകത അതിരുകൾ ലംഘിക്കുന്ന ഇടങ്ങളായി മാറട്ടെ. കലോത്സവത്തിൽ മാറ്റുരയ്ക്കാൻ എത്തിയ എന്റെ പ്രിയപ്പെട്ട എല്ലാ മത്സരാർത്ഥികൾക്കും ഹൃദയം നിറഞ്ഞ വിജയാശംസകൾ നേരുന്നു. നിങ്ങളുടെ ഉള്ളിലെ കല ഇവിടെ ജ്വലിച്ചു നിൽക്കട്ടെ!</p> */}
+          <div className="space-y-0.5 text-right break-words">
+            <p className="mb-3 italic">സ്നേഹത്തോടെ,</p>
 
-
-          <div className='space-y-0.5 text-right'>
-            <p className='mb-3 italic'>സ്നേഹത്തോടെ,</p>
-
-            <p className='font-medium'>ശ്രീ വിസ്മയ് രതീഷ് ആർ. പി.</p>
-            <p className='font-medium'>ആർട്സ് ക്ലബ്ബ് സെക്രട്ടറി</p>
-            <p className='font-medium'>പ്രഗതി കോളേജ് യൂണിയൻ</p>
-            <p className='font-medium'>കലിക 2026</p>
+            <p className="font-medium">ശ്രീ വിസ്മയ് രതീഷ് ആർ. പി.</p>
+            <p className="font-medium">ആർട്സ് ക്ലബ്ബ് സെക്രട്ടറി</p>
+            <p className="font-medium">പ്രഗതി കോളേജ് യൂണിയൻ</p>
+            <p className="font-medium">കലിക 2026</p>
           </div>
         </div>
       </section>
