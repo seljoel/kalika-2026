@@ -96,51 +96,70 @@ export default function SchedulePage() {
       ) : (
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute bottom-0 left-[39px] top-0 w-px bg-kalika-gold/10 sm:left-[59px]" />
+          <div className="absolute bottom-0 left-[10px] top-0 w-px bg-kalika-gold/10 sm:left-[59px]" />
 
-          <div className="space-y-1">
+          <div className="space-y-5 sm:space-y-1">
             {grouped.map(([time, evts], groupIdx) => (
-              <div key={time} className="relative flex gap-4 sm:gap-6">
+              <div
+                key={time}
+                className="relative flex min-w-0 flex-col gap-3 pl-7 sm:flex-row sm:gap-6 sm:pl-0"
+              >
                 {/* Time marker */}
-                <div className="relative z-10 flex w-[70px] shrink-0 flex-col items-center sm:w-[80px]">
-                  <div className="w-full rounded-lg border border-kalika-gold/20 bg-kalika-surface text-center sm:text-right text-kalika-gold px-3 py-2">
-                    <div className='font-bold text-base'>{time.split(" ")[0]}</div>
-                    <div className='text-xs'>{time.split(" ")[1]}</div>
+                <div className="relative z-10 flex w-fit shrink-0 items-center sm:w-[80px] sm:flex-col">
+                  <div className="rounded-lg border border-kalika-gold/20 bg-kalika-surface px-3 py-1.5 text-kalika-gold sm:w-full sm:py-2 sm:text-center sm:text-right">
+                    <div className="font-bold text-sm sm:text-base">
+                      {time.split(" ")[0]}
+                    </div>
+                    <div className="text-[10px] sm:text-xs">
+                      {time.split(" ")[1]}
+                    </div>
                   </div>
-                  {groupIdx < grouped.length - 1 && (
-                    <div className="flex-1" />
-                  )}
                 </div>
 
                 {/* Event cards */}
-                <div className="flex-1 space-y-3 pb-6">
+                <div className="min-w-0 flex-1 space-y-3 pb-1 sm:pb-6">
                   {evts.map((event, idx) => (
                     <Link
                       key={event.id}
                       to={`/events/${event.id}`}
-                      className={`group block rounded-xl border-l-4 border border-kalika-gold/10 bg-kalika-surface p-4 transition-all hover:border-kalika-gold/25 hover:shadow-lg hover:shadow-kalika-gold/5 ${typeColors[event.type] || 'border-l-kalika-gold'}`}
-                      style={{ animationDelay: `${(groupIdx * 3 + idx) * 0.05}s` }}
+                      className={`group block min-w-0 max-w-full overflow-hidden rounded-xl border border-kalika-gold/10 border-l-4 bg-kalika-surface p-3.5 transition-all hover:border-kalika-gold/25 hover:shadow-lg hover:shadow-kalika-gold/5 sm:p-4 ${typeColors[event.type] || "border-l-kalika-gold"
+                        }`}
+                      style={{
+                        animationDelay: `${(groupIdx * 3 + idx) * 0.05}s`,
+                      }}
                     >
-                      <div className="mb-2 flex items-start justify-between gap-2">
-                        <h3 className="font-serif font-semibold text-kalika-cream transition-colors group-hover:text-kalika-gold">
+                      {/* Event title + status */}
+                      <div className="mb-2 space-y-2 sm:flex min-w-0 items-start gap-2">
+                        <h3 className="min-w-0 flex-1 break-words font-serif font-semibold text-kalika-cream transition-colors group-hover:text-kalika-gold">
                           {event.name}
                         </h3>
-                        <StatusBadge status={event.status} />
+
+                        <div className="shrink-0">
+                          <StatusBadge status={event.status} />
+                        </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-kalika-cream/40">
-                        <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" />
-                          {event.start_time?.slice(0, 5)} – {event.end_time?.slice(0, 5)}
+
+                      {/* Event details */}
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 text-xs text-kalika-cream/40">
+                        <span className="flex min-w-0 max-w-full items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 shrink-0" />
+                          <span>
+                            {event.start_time?.slice(0, 5)} –{" "}
+                            {event.end_time?.slice(0, 5)}
+                          </span>
                         </span>
-                        <span className="flex items-center gap-1">
-                          <MapPin className="h-3.5 w-3.5" />
-                          {event.venue}
+
+                        <span className="flex min-w-0 max-w-full items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5 shrink-0" />
+                          <span className="break-words">{event.venue}</span>
                         </span>
-                        <span className="rounded border border-kalika-gold/15 bg-kalika-gold/5 px-1.5 py-0.5 text-[10px] font-medium capitalize text-kalika-gold/70">
+
+                        <span className="shrink-0 rounded border border-kalika-gold/15 bg-kalika-gold/5 px-1.5 py-0.5 text-[10px] font-medium capitalize text-kalika-gold/70">
                           {event.type}
                         </span>
+
                         {event.spot_registration_available && (
-                          <span className="rounded border border-kalika-warmgold/30 bg-kalika-warmgold/5 px-1.5 py-0.5 text-[10px] font-medium text-kalika-warmgold/70">
+                          <span className="shrink-0 rounded border border-kalika-warmgold/30 bg-kalika-warmgold/5 px-1.5 py-0.5 text-[10px] font-medium text-kalika-warmgold/70">
                             Spot Reg
                           </span>
                         )}

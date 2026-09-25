@@ -30,7 +30,7 @@ function Section({
 }) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-      <div className="mb-8 flex items-end justify-between gap-4">
+      <div className="mb-8 space-y-2 sm:flex sm:items-end sm:justify-between sm:gap-4">
         <div>
           <h2 className="font-serif text-2xl font-bold text-kalika-gold sm:text-3xl">{title}</h2>
           {subtitle && <p className="mt-1 text-sm text-kalika-cream/40">{subtitle}</p>}
