@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { Heart } from 'lucide-react';
 
 const quickLinks = [
   { to: '/events', label: 'Events' },

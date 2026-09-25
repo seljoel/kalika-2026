@@ -111,7 +111,6 @@ export default function ContactPage() {
             <div className="flex gap-3">
               {[
                 { label: 'Instagram', href: 'https://instagram.com/kalika.tkmce' },
-                
               ].map((social) => (
                 <a
                   key={social.label}
