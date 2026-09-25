@@ -32,6 +32,7 @@ export default function EventDetailPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <title>{event.name} - Kalika 2026, TKMCE</title>
       {/* Back */}
       <Link
         to="/events"
@@ -103,15 +104,13 @@ export default function EventDetailPage() {
               const medal = medalColors[result.position];
               return (
                 <div key={result.id}
-                  className={`flex items-center gap-3 rounded-xl border p-4 sm:gap-4 border-l-4 ${
-                    medal ? medal.bg : 'border-kalika-gold/10 bg-kalika-surface'
-                  }`}
+                  className={`flex items-center gap-3 rounded-xl border p-4 sm:gap-4 border-l-4 ${medal ? medal.bg : 'border-kalika-gold/10 bg-kalika-surface'
+                    }`}
                   style={{ borderLeftColor: result.position === 1 ? 'rgb(234 179 8 / 0.6)' : result.position === 2 ? 'rgb(156 163 175 / 0.5)' : 'rgb(180 83 9 / 0.5)' }}
                 >
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold sm:h-12 sm:w-12 sm:text-xl ${
-                      medal ? medal.text : 'text-kalika-cream/40'
-                    }`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold sm:h-12 sm:w-12 sm:text-xl ${medal ? medal.text : 'text-kalika-cream/40'
+                      }`}
                   >
                     #{result.position}
                   </div>

@@ -30,6 +30,7 @@ export default function LeaderboardPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       {/* Header */}
+      <title>Leaderboard - Kalika 2026, TKMCE</title>
       <div className="mb-8 animate-fadeInUp">
         <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">
           <BarChart3 className="h-8 w-8" />
@@ -91,15 +92,13 @@ export default function LeaderboardPage() {
                 <div key={dept.department_id}>
                   <button
                     onClick={() => toggleExpand(dept.department_id)}
-                    className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-all hover:border-kalika-gold/25 ${
-                      style ? `${style.ring} ring-1` : ''
-                    } ${isExpanded ? 'border-kalika-gold/30 bg-kalika-gold/5' : 'border-kalika-gold/10 bg-kalika-surface'}`}
+                    className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-all hover:border-kalika-gold/25 ${style ? `${style.ring} ring-1` : ''
+                      } ${isExpanded ? 'border-kalika-gold/30 bg-kalika-gold/5' : 'border-kalika-gold/10 bg-kalika-surface'}`}
                   >
                     {/* Rank */}
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-serif text-lg font-bold ${
-                        style ? style.badge : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40'
-                      }`}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-serif text-lg font-bold ${style ? style.badge : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40'
+                        }`}
                     >
                       {rank}
                     </div>

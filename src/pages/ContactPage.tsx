@@ -24,6 +24,7 @@ const contacts = [
 export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-4xl min-w-0 px-4 py-8 sm:px-6 sm:py-10">
+      <title>Contact Us - Kalika 2026, TKMCE</title>
       {/* Header */}
       <div className="mb-8 min-w-0 animate-fadeInUp sm:mb-10">
         <h1 className="font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">

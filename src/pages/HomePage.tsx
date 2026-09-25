@@ -126,6 +126,7 @@ export default function HomePage() {
   return (
     <div>
       {/* ═══ HERO ═══ */}
+      <title>Kalika 2026 — Arts Festival | TKM College of Engineering, Kollam</title>
       <section className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-4 text-center select-none">
         {/* Background effects */}
         <div className="pointer-events-none absolute inset-0">

@@ -55,6 +55,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="animate-fadeInUp">
+      <title>Dashboard - Kalika admin</title>
       <div className="mb-8">
         <h1 className="font-serif text-2xl font-bold text-kalika-gold sm:text-3xl">Dashboard</h1>
         <p className="mt-1 text-sm text-kalika-cream/40">Welcome back to the KALIKA 2026 admin panel</p>
@@ -124,10 +125,10 @@ export default function AdminDashboard() {
               <div
                 key={ann.id}
                 className={`rounded-lg border p-4 ${ann.priority === 'urgent'
-                    ? 'border-red-500/20 bg-red-500/5'
-                    : ann.priority === 'important'
-                      ? 'border-kalika-gold/20 bg-kalika-gold/5'
-                      : 'border-kalika-gold/10 bg-kalika-surface'
+                  ? 'border-red-500/20 bg-red-500/5'
+                  : ann.priority === 'important'
+                    ? 'border-kalika-gold/20 bg-kalika-gold/5'
+                    : 'border-kalika-gold/10 bg-kalika-surface'
                   }`}
               >
                 <div className="flex items-center gap-2">

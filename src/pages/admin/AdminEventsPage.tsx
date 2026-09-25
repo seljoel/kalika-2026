@@ -127,6 +127,7 @@ export default function AdminEventsPage() {
 
   return (
     <>
+      <title>Events - Kalika admin</title>
       <div className="animate-fadeInUp">
         {/* Header */}
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -98,6 +98,7 @@ export default function AdminAnnouncementsPage() {
   return (
     <div className="animate-fadeInUp">
       {/* Header */}
+      <title>Announcements - Kalika admin</title>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="flex items-center gap-3 font-serif text-2xl font-bold text-kalika-gold">
@@ -123,13 +124,12 @@ export default function AdminAnnouncementsPage() {
           {announcements.map((ann) => (
             <div
               key={ann.id}
-              className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${
-                ann.priority === 'urgent'
-                  ? 'border-red-500/20 bg-red-500/5'
-                  : ann.priority === 'important'
-                    ? 'border-kalika-gold/20 bg-kalika-gold/5'
-                    : 'border-kalika-gold/10 bg-kalika-surface'
-              }`}
+              className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${ann.priority === 'urgent'
+                ? 'border-red-500/20 bg-red-500/5'
+                : ann.priority === 'important'
+                  ? 'border-kalika-gold/20 bg-kalika-gold/5'
+                  : 'border-kalika-gold/10 bg-kalika-surface'
+                }`}
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -137,9 +137,8 @@ export default function AdminAnnouncementsPage() {
                   <h3 className="font-medium text-kalika-cream">{ann.title}</h3>
                   {ann.priority !== 'normal' && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                        ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
-                      }`}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
+                        }`}
                     >
                       {ann.priority}
                     </span>
@@ -157,11 +156,10 @@ export default function AdminAnnouncementsPage() {
                 <button
                   onClick={() => togglePin(ann)}
                   title={ann.is_pinned ? 'Unpin' : 'Pin'}
-                  className={`rounded-lg border p-1.5 transition-colors ${
-                    ann.is_pinned
-                      ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
-                      : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/30 hover:text-kalika-gold'
-                  }`}
+                  className={`rounded-lg border p-1.5 transition-colors ${ann.is_pinned
+                    ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
+                    : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/30 hover:text-kalika-gold'
+                    }`}
                 >
                   <Star className={`h-3.5 w-3.5 ${ann.is_pinned ? 'fill-current' : ''}`} />
                 </button>

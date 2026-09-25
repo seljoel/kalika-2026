@@ -67,6 +67,7 @@ export default function AdminAdminsPage() {
 
   return (
     <div className="animate-fadeInUp">
+      <title>Admins - Kalika admin</title>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="flex items-center gap-3 font-serif text-2xl font-bold text-kalika-gold">
@@ -175,11 +176,10 @@ export default function AdminAdminsPage() {
 
               {/* Role badge */}
               <div
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
-                  p.role === 'super_admin'
-                    ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
-                    : 'border-kalika-cream/15 bg-kalika-cream/5 text-kalika-cream/50'
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${p.role === 'super_admin'
+                  ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
+                  : 'border-kalika-cream/15 bg-kalika-cream/5 text-kalika-cream/50'
+                  }`}
               >
                 {p.role === 'super_admin' ? (
                   <ShieldCheck className="h-3.5 w-3.5" />

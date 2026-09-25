@@ -62,6 +62,7 @@ export default function ResultsPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <title>Results - Kalika 2026, TKMCE</title>
       {/* Header */}
       <div className="mb-8 animate-fadeInUp">
         <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">
@@ -88,11 +89,10 @@ export default function ResultsPage() {
             <button
               key={type}
               onClick={() => setTypeFilter(typeFilter === type ? null : type)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${
-                typeFilter === type
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${typeFilter === type
                   ? 'border-kalika-gold/50 bg-kalika-gold/15 text-kalika-gold'
                   : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
-              }`}
+                }`}
             >
               {type}
             </button>
@@ -148,9 +148,8 @@ export default function ResultsPage() {
                     return (
                       <div
                         key={r.id}
-                        className={`flex items-center gap-4 border-l-4 px-5 py-4 ${
-                          medal ? medal.card : 'border-kalika-gold/10'
-                        }`}
+                        className={`flex items-center gap-4 border-l-4 px-5 py-4 ${medal ? medal.card : 'border-kalika-gold/10'
+                          }`}
                         style={{ borderLeftColor: r.position === 1 ? 'rgb(234 179 8 / 0.6)' : r.position === 2 ? 'rgb(156 163 175 / 0.5)' : 'rgb(180 83 9 / 0.5)' }}
                       >
                         {/* Medal */}

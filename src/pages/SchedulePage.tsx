@@ -60,6 +60,7 @@ export default function SchedulePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       {/* Header */}
+      <title>Schedule - Kalika 2026, TKMCE</title>
       <div className="mb-8 animate-fadeInUp">
         <h1 className="font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">Schedule</h1>
         <p className="mt-1 text-sm text-kalika-cream/40">Three days of art, culture, and celebration</p>

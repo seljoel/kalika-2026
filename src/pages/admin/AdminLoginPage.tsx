@@ -30,6 +30,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
+      <title>Login - Kalika admin</title>
       <div className="w-full max-w-md animate-fadeInUp">
         {/* Header */}
         <div className="mb-8 text-center">

@@ -135,6 +135,7 @@ export default function AdminCertificatesPage() {
     };
 
     return <div className="animate-fadeInUp">
+        <title>Certificates - Kalika admin</title>
         <Link
             to="/admin/events"
             className="mb-6 inline-flex items-center gap-1.5 text-sm text-kalika-cream/40 transition-colors hover:text-kalika-gold"

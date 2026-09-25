@@ -120,6 +120,7 @@ export default function GuidelinesPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <title>Guidelines - Kalika 2026, TKMCE</title>
       {/* Header */}
       <div className="mb-8 animate-fadeInUp">
         <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">

@@ -47,6 +47,7 @@ export default function EventsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <title>Events - Kalika 2026, TKMCE</title>
       {/* Header */}
       <div className="mb-8 animate-fadeInUp">
         <h1 className="font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">Events</h1>

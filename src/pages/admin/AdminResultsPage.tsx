@@ -117,6 +117,7 @@ export default function AdminResultsPage() {
 
   return (
     <div className="animate-fadeInUp">
+      <title>Results - Kalika admin</title>
       <div className="mb-8">
         <h1 className="flex items-center gap-3 font-serif text-2xl font-bold text-kalika-gold">
           <Trophy className="h-7 w-7" />
