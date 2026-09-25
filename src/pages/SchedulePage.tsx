@@ -20,7 +20,13 @@ const typeColors: Record<string, string> = {
 };
 
 export default function SchedulePage() {
-  const [activeDay, setActiveDay] = useState(0);
+  const [activeDay, setActiveDay] = useState(() => {
+    const now = new Date();
+    const today =
+      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const index = FEST_DAYS.findIndex((day) => day.date === today);
+    return index >= 0 ? index : 0;
+  });
   const { data: events, loading, error, refetch } = useEvents();
 
   const dayEvents = useMemo(() => {
