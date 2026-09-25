@@ -106,7 +106,7 @@ export default function SchedulePage() {
               >
                 {/* Time marker */}
                 <div className="relative z-10 flex w-fit shrink-0 items-center sm:w-[80px] sm:flex-col">
-                  <div className="rounded-lg border border-kalika-gold/20 bg-kalika-surface px-3 py-1.5 text-kalika-gold sm:w-full sm:py-2 sm:text-center sm:text-right">
+                  <div className="rounded-lg border border-kalika-gold/20 bg-kalika-surface px-3 py-1.5 text-kalika-gold sm:w-full sm:py-2 sm:text-right">
                     <div className="font-bold text-sm sm:text-base">
                       {time.split(" ")[0]}
                     </div>

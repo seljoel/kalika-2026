@@ -5,49 +5,54 @@ const guidelinesData = [
   {
     title: 'General Rules',
     content: [
-      'All participants must carry their college ID card at all times during the fest.',
-      'Each participant can represent only one department.',
-      'Events will start strictly on time. Late entries may be disqualified.',
-      'The decision of the judges and organizers is final and binding.',
-      'Any form of misbehavior or violation of rules will lead to immediate disqualification.',
-      'Use of mobile phones during events is prohibited unless specified.',
+      'All participants must carry and produce their valid college ID card at all times during the fest.',
+      'Each participant may represent only throughout the fest.',
+      'All events will commence strictly as per the scheduled time. Late entries may result in disqualification.',
+      'The decision of the official judges and organizers shall be final and binding.',
+      'Any form of misconduct, indiscipline, or violation of the prescribed rules may result in immediate disqualification.',
+      'The use of mobile phones during events is strictly prohibited unless explicitly permitted by the event guidelines or organizers.'
     ],
   },
   {
     title: 'Eligibility',
     content: [
-      'Only bona fide students of TKM College of Engineering are eligible to participate.',
-      'Students from all years and all departments can participate.',
-      'Each department can send participants as per the event-specific rules.',
-      'Faculty and staff are not eligible for student events.',
+      'Participation is open exclusively to bona fide students of TKM College of Engineering.',
+      'Students from all academic years and departments are eligible to participate, subject to the rules specified for each event.',
+      'Each department may nominate participants in accordance with the event-specific participation limits and guidelines.',
+      'Faculty members and staff are not eligible to participate in events designated exclusively for students.',
     ],
   },
   {
     title: 'Registration',
     content: [
-      'Registration for events must be done through the designated department representative.',
-      'Spot registration is available for select events — look for the "Spot Reg" badge on event cards.',
-      'Registration deadlines are strict and will not be extended.',
-      'Participants can register for multiple events as long as there are no time conflicts.',
+      'Registration Process: Registration for all events must be completed through the designated Department Representative.',
+      'Spot Registration: Spot registration will be available only for off-stage events. Spot registration will not be permitted for stage events.',
+      'Registration Deadlines: All registration deadlines are strict and will not be extended.',
+      'Multiple Events: Participants may register for multiple events, provided that there are no scheduling conflicts between the events.'
     ],
   },
   {
     title: 'Event Conduct',
     content: [
-      'Participants must report to the venue at least 15 minutes before the scheduled start time.',
-      'Stage events will have a strict time limit. Exceeding the time limit will attract penalty.',
-      'All props and materials needed for events must be arranged by the participants unless otherwise specified.',
-      'Plagiarism or copying in any literary event will result in immediate disqualification.',
-      'Background tracks for music or dance events must be submitted in advance.',
+      'Reporting Time: Participants must report to the venue at least 15 minutes before the scheduled start time.',
+      'Registration Window: Event registration will begin 15 minutes before the scheduled start time and will close 5 minutes before the event.',
+      'Stage Events – Waiting Time: A maximum waiting period of 1 minute will be allowed for participants of stage events. Participants who fail to report within this period may be disqualified.',
+      'Time Limit: Stage events will have a strict time limit. Exceeding the allotted time may attract penalties.',
+      'Props & Materials: All props and materials required for an event must be arranged by the participants unless otherwise specified in the event guidelines.',
+      'Originality: Plagiarism or copying in any literary event will result in immediate disqualification.',
+      'Background Tracks: Background tracks required for music or dance events must be submitted in advance as per the instructions of the organizing committee.'
     ],
   },
   {
     title: 'Scoring & Results',
     content: [
-      'Points will be awarded for 1st, 2nd, and 3rd positions in each event.',
-      'Points are accumulated at the department level for the overall championship.',
-      'Results will be published on this website after verification.',
-      'Any disputes regarding results must be raised within 30 minutes of announcement.',
+      'Event-wise Points: Points will be awarded to the 1st, 2nd, and 3rd positions in each event.',
+      'Group Events: 1st Prize: 10 points, 2nd Prize: 5 points, 3rd Prize: 3 points',
+      'Individual Events: 1st Prize: 5 points, 2nd Prize: 3 points, 3rd Prize: 1 point',
+      'Overall Championship: Points earned by participants will be accumulated at the department level and will contribute towards determining the overall championship.',
+      'Result Publication: Official results will be published after verification by the organizing committee.',
+      'Result Disputes: Any dispute regarding the announced results must be raised within 30 minutes of the announcement of the result, following the prescribed appeal procedure.',
+      'Final Authority: The decision of the official judging panel and organizing committee shall be final and binding, subject to the prescribed appeal process.',
     ],
   },
   {
@@ -77,11 +82,10 @@ function AccordionItem({
 }) {
   return (
     <div
-      className={`rounded-xl border transition-all ${
-        isOpen
-          ? 'border-kalika-gold/30 bg-kalika-gold/5'
-          : 'border-kalika-gold/10 bg-kalika-surface'
-      }`}
+      className={`rounded-xl border transition-all ${isOpen
+        ? 'border-kalika-gold/30 bg-kalika-gold/5'
+        : 'border-kalika-gold/10 bg-kalika-surface'
+        }`}
       style={{ animationDelay: `${index * 0.05}s` }}
     >
       <button
