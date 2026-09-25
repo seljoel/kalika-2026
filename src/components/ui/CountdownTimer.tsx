@@ -108,7 +108,7 @@ export default function CountdownTimer() {
   if (phase === 'live') {
     return (
       <div className="flex flex-col items-center gap-4">
-        <div className="flex items-center gap-3 rounded-full border border-green-500/30 bg-green-500/10 px-6 py-3">
+        {/* <div className="flex items-center gap-3 rounded-full border border-green-500/30 bg-green-500/10 px-6 py-3">
           <span className="relative flex h-3 w-3">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
             <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500" />
@@ -116,7 +116,7 @@ export default function CountdownTimer() {
           <span className="text-sm font-semibold uppercase tracking-widest text-green-400">
             Festival is Live
           </span>
-        </div>
+        </div> */}
         <div className="flex items-center gap-1 sm:gap-2 justify-center">
           <FlipUnit value={elapsed.days} label="Days" />
           <Separator />
@@ -126,7 +126,7 @@ export default function CountdownTimer() {
           <Separator />
           <FlipUnit value={elapsed.seconds} label="Secs" />
         </div>
-        <p className="text-[10px] uppercase tracking-widest text-kalika-cream/25">elapsed since kick-off</p>
+        <p className="text-[10px] uppercase tracking-widest text-kalika-cream/80">elapsed since kick-off</p>
       </div>
     );
   }
