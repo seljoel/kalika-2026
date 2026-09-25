@@ -1,11 +1,11 @@
-import { useState, useMemo, type FormEvent } from 'react';
-import { Trophy, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+import { AlertCircle, CheckCircle2, Loader2, Trophy } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import ErrorState from '../../components/ui/ErrorState';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { useEvents } from '../../hooks/useEvents';
 import { useSupabaseQuery } from '../../hooks/useSupabase';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
-import ErrorState from '../../components/ui/ErrorState';
-import type { Event, Department, Result, ResultFormRow } from '../../types';
+import { supabase } from '../../lib/supabase';
+import type { Department, Result, ResultFormRow } from '../../types';
 
 function emptyRows(): ResultFormRow[] {
   return [
@@ -102,7 +102,7 @@ export default function AdminResultsPage() {
     } else {
       // Update event status to results_published
       await supabase.from('events').update({ status: 'results_published' }).eq('id', selectedEventId);
-      
+
       setSuccess(true);
       setRows(emptyRows());
       setSelectedEventId(null);

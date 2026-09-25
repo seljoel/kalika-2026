@@ -1,12 +1,12 @@
-import { useState, useMemo } from 'react';
+import { Clock, Filter, MapPin, Search, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Filter, Clock, MapPin, X } from 'lucide-react';
-import { useEvents } from '../hooks/useEvents';
-import StatusBadge from '../components/ui/StatusBadge';
-import LoadingSpinner from '../components/ui/LoadingSpinner';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
-import type { Event, EventType, EventStatus } from '../types';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
+import StatusBadge from '../components/ui/StatusBadge';
+import { useEvents } from '../hooks/useEvents';
+import type { EventStatus, EventType } from '../types';
 
 const eventTypes: EventType[] = ['individual', 'group'];
 const eventStatuses: EventStatus[] = ['upcoming', 'ongoing', 'results_pending', 'results_published'];
@@ -76,11 +76,10 @@ export default function EventsPage() {
             <button
               key={type}
               onClick={() => setTypeFilter(typeFilter === type ? null : type)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${
-                typeFilter === type
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${typeFilter === type
                   ? 'border-kalika-gold/50 bg-kalika-gold/15 text-kalika-gold'
                   : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
-              }`}
+                }`}
             >
               {type}
             </button>
@@ -93,11 +92,10 @@ export default function EventsPage() {
             <button
               key={status}
               onClick={() => setStatusFilter(statusFilter === status ? null : status)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${
-                statusFilter === status
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${statusFilter === status
                   ? 'border-kalika-gold/50 bg-kalika-gold/15 text-kalika-gold'
                   : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
-              }`}
+                }`}
             >
               {status.replace('_', ' ')}
             </button>
@@ -108,11 +106,10 @@ export default function EventsPage() {
           {/* Spot registration */}
           <button
             onClick={() => setSpotFilter(!spotFilter)}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${
-              spotFilter
+            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all ${spotFilter
                 ? 'border-kalika-warmgold/50 bg-kalika-warmgold/15 text-kalika-warmgold'
                 : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
-            }`}
+              }`}
           >
             Spot Reg
           </button>

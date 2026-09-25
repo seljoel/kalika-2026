@@ -1,16 +1,16 @@
-import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   CalendarDays,
-  Trophy,
+  Clock,
   Megaphone,
   Plus,
-  ArrowRight,
-  Clock,
+  Trophy,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { useEvents } from '../../hooks/useEvents';
 import { useSupabaseQuery } from '../../hooks/useSupabase';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
-import type { Event, Announcement } from '../../types';
+import type { Announcement } from '../../types';
 
 export default function AdminDashboard() {
   const { data: events, loading: evLoading } = useEvents();
@@ -123,21 +123,19 @@ export default function AdminDashboard() {
             {announcements.map((ann) => (
               <div
                 key={ann.id}
-                className={`rounded-lg border p-4 ${
-                  ann.priority === 'urgent'
+                className={`rounded-lg border p-4 ${ann.priority === 'urgent'
                     ? 'border-red-500/20 bg-red-500/5'
                     : ann.priority === 'important'
                       ? 'border-kalika-gold/20 bg-kalika-gold/5'
                       : 'border-kalika-gold/10 bg-kalika-surface'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-2">
                   <h3 className="text-sm font-medium text-kalika-cream">{ann.title}</h3>
                   {ann.priority !== 'normal' && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-                        ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
-                      }`}
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
+                        }`}
                     >
                       {ann.priority}
                     </span>
