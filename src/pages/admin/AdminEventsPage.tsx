@@ -216,23 +216,23 @@ export default function AdminEventsPage() {
                   </button>
                 ) : null}
 
-                {event.status !== "results_published" &&
-                  <>
-                    <button
-                      onClick={() => openEdit(event)}
-                      className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
-                      title="Edit"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      onClick={() => deleteEvent(event)}
-                      className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
-                      title="Delete"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </>}
+                {/* {event.status !== "results_published" &&
+                  <> */}
+                <button
+                  onClick={() => openEdit(event)}
+                  className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
+                  title="Edit"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  onClick={() => deleteEvent(event)}
+                  className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
+                  title="Delete"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+                {/* </>} */}
 
                 {event.status === "results_published"
                   && <button
