@@ -132,7 +132,7 @@ export default function GuidelinesPage() {
       {/* Important notice */}
       <div className="mb-8 rounded-xl border border-kalika-gold/25 bg-kalika-gold/5 p-5 animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
         <p className="text-sm font-medium text-kalika-gold">
-          📋 All participants are expected to read and follow these guidelines. Violation of any rule may lead to disqualification.
+          All participants are expected to read and follow these guidelines. Violation of any rule may lead to disqualification.
         </p>
       </div>
 
