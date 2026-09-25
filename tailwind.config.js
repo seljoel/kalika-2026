@@ -16,8 +16,7 @@ export default {
       },
       fontFamily: {
         serif: ['Cinzel', 'Georgia', 'serif'],
-        sans: ['Inter', 'sans-serif'],
-        malayalam: ['Noto Serif Malayalam', 'sans-serif']
+        sans: ['Inter', 'Noto Serif Malayalam', 'sans-serif'],
       }
     }
   },

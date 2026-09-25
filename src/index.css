@@ -16,7 +16,7 @@ html {
 body {
   background-color: #160606;
   color: #F4E5C4;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Noto Serif Malayalam', sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
 }
@@ -30,13 +30,16 @@ body {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #160606;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #3A0808;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #651414;
 }
@@ -69,6 +72,7 @@ body {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -76,8 +80,13 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideInLeft {
@@ -85,6 +94,7 @@ body {
     opacity: 0;
     transform: translateX(-24px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -92,9 +102,12 @@ body {
 }
 
 @keyframes pulse-gold {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(213, 164, 71, 0.4);
   }
+
   50% {
     box-shadow: 0 0 0 8px rgba(213, 164, 71, 0);
   }
@@ -104,25 +117,46 @@ body {
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes countFlip {
-  0%   { transform: rotateX(0deg); }
-  50%  { transform: rotateX(-90deg); }
-  100% { transform: rotateX(0deg); }
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  50% {
+    transform: rotateX(-90deg);
+  }
+
+  100% {
+    transform: rotateX(0deg);
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .animate-fadeInUp {
@@ -156,22 +190,58 @@ body {
 }
 
 /* stagger children */
-.stagger > * {
+.stagger>* {
   opacity: 0;
   animation: fadeInUp 0.5s ease-out both;
 }
-.stagger > *:nth-child(1)  { animation-delay: 0.05s; }
-.stagger > *:nth-child(2)  { animation-delay: 0.10s; }
-.stagger > *:nth-child(3)  { animation-delay: 0.15s; }
-.stagger > *:nth-child(4)  { animation-delay: 0.20s; }
-.stagger > *:nth-child(5)  { animation-delay: 0.25s; }
-.stagger > *:nth-child(6)  { animation-delay: 0.30s; }
-.stagger > *:nth-child(7)  { animation-delay: 0.35s; }
-.stagger > *:nth-child(8)  { animation-delay: 0.40s; }
-.stagger > *:nth-child(9)  { animation-delay: 0.45s; }
-.stagger > *:nth-child(10) { animation-delay: 0.50s; }
-.stagger > *:nth-child(11) { animation-delay: 0.55s; }
-.stagger > *:nth-child(12) { animation-delay: 0.60s; }
+
+.stagger>*:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.stagger>*:nth-child(2) {
+  animation-delay: 0.10s;
+}
+
+.stagger>*:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.stagger>*:nth-child(4) {
+  animation-delay: 0.20s;
+}
+
+.stagger>*:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.stagger>*:nth-child(6) {
+  animation-delay: 0.30s;
+}
+
+.stagger>*:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.stagger>*:nth-child(8) {
+  animation-delay: 0.40s;
+}
+
+.stagger>*:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.stagger>*:nth-child(10) {
+  animation-delay: 0.50s;
+}
+
+.stagger>*:nth-child(11) {
+  animation-delay: 0.55s;
+}
+
+.stagger>*:nth-child(12) {
+  animation-delay: 0.60s;
+}
 
 /* ─── Responsive safe-area for mobile bottom nav ─── */
 .pb-mobile-nav {

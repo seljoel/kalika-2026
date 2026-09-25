@@ -126,127 +126,138 @@ export default function AdminEventsPage() {
   if (error) return <ErrorState message={error} onRetry={refetch} />;
 
   return (
-    <div className="animate-fadeInUp">
-      {/* Header */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="font-serif text-2xl font-bold text-kalika-gold">Events</h1>
-          <p className="text-sm text-kalika-cream/40">Manage all fest events</p>
+    <>
+      <div className="animate-fadeInUp">
+        {/* Header */}
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="font-serif text-2xl font-bold text-kalika-gold">Events</h1>
+            <p className="text-sm text-kalika-cream/40">Manage all fest events</p>
+          </div>
+          <button
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-kalika-gold to-kalika-warmgold px-4 py-2.5 text-sm font-semibold text-kalika-bg shadow-lg shadow-kalika-gold/20 transition-all hover:shadow-kalika-gold/40"
+          >
+            <Plus className="h-4 w-4" />
+            Add Event
+          </button>
         </div>
-        <button
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-kalika-gold to-kalika-warmgold px-4 py-2.5 text-sm font-semibold text-kalika-bg shadow-lg shadow-kalika-gold/20 transition-all hover:shadow-kalika-gold/40"
-        >
-          <Plus className="h-4 w-4" />
-          Add Event
-        </button>
-      </div>
 
-      {/* Search */}
-      <div className="relative mb-6">
-        <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-kalika-cream/30" />
-        <input
-          type="text"
-          placeholder="Search events..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-kalika-gold/15 bg-kalika-surface py-2.5 pl-11 pr-4 text-sm text-kalika-cream placeholder-kalika-cream/30 outline-none transition-colors focus:border-kalika-gold/40"
-        />
-      </div>
+        {/* Search */}
+        <div className="relative mb-6">
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-kalika-cream/30" />
+          <input
+            type="text"
+            placeholder="Search events..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded-xl border border-kalika-gold/15 bg-kalika-surface py-2.5 pl-11 pr-4 text-sm text-kalika-cream placeholder-kalika-cream/30 outline-none transition-colors focus:border-kalika-gold/40"
+          />
+        </div>
 
-      {/* Events list */}
-      {filtered.length === 0 ? (
-        <EmptyState title="No events found" message="Create your first event to get started." />
-      ) : (
-        <div className="space-y-2">
-          {filtered.map((event) => (
-            <div
-              key={event.id}
-              className="flex flex-col gap-3 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-4 sm:flex-row sm:items-center"
-            >
-              {/* Info */}
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-medium text-kalika-cream">{event.name}</h3>
-                  <span className="rounded border border-kalika-gold/20 bg-kalika-gold/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-kalika-gold">
-                    {event.type}
-                  </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${event.status === 'ongoing'
-                      ? 'bg-green-500/10 text-green-400'
-                      : event.status === 'results_pending'
-                        ? 'bg-amber-500/10 text-amber-400'
-                        : event.status === 'results_published'
-                          ? 'bg-kalika-cream/5 text-kalika-cream/40'
-                          : 'bg-kalika-gold/10 text-kalika-gold'
+        {/* Events list */}
+        {filtered.length === 0 ? (
+          <EmptyState title="No events found" message="Create your first event to get started." />
+        ) : (
+          <div className="space-y-2">
+            {filtered.map((event) => (
+              <div
+                key={event.id}
+                className="flex flex-col gap-3 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-4 sm:flex-row sm:items-center"
+              >
+                {/* Info */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-medium text-kalika-cream">{event.name}</h3>
+                    <span className="rounded border border-kalika-gold/20 bg-kalika-gold/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-kalika-gold">
+                      {event.type}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${event.status === 'ongoing'
+                        ? 'bg-green-500/10 text-green-400'
+                        : event.status === 'results_pending'
+                          ? 'bg-amber-500/10 text-amber-400'
+                          : event.status === 'results_published'
+                            ? 'bg-kalika-cream/5 text-kalika-cream/40'
+                            : 'bg-kalika-gold/10 text-kalika-gold'
+                        }`}
+                    >
+                      {event.status.replace('_', ' ')}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-kalika-cream/30">
+                    {event.date} · {event.start_time?.slice(0, 5)} – {event.end_time?.slice(0, 5)} · {event.venue}
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Spot reg toggle */}
+                  <button
+                    onClick={() => {
+                      if (!confirm(`Are you sure you want to toggle spot registration for "${event.name}"?`)) return;
+                      toggleSpotReg(event)
+                    }}
+                    title={event.spot_registration_available ? 'Disable spot reg' : 'Enable spot reg'}
+                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.spot_registration_available
+                      ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
+                      : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
                       }`}
                   >
-                    {event.status.replace('_', ' ')}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-kalika-cream/30">
-                  {event.date} · {event.start_time?.slice(0, 5)} – {event.end_time?.slice(0, 5)} · {event.venue}
-                </p>
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center gap-2">
-                {/* Spot reg toggle */}
-                <button
-                  onClick={() => toggleSpotReg(event)}
-                  title={event.spot_registration_available ? 'Disable spot reg' : 'Enable spot reg'}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.spot_registration_available
-                    ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
-                    : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
-                    }`}
-                >
-                  {event.spot_registration_available ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
-                  Spot
-                </button>
-
-                {/* Mark completed -> results_pending */}
-                {event.status === 'upcoming' || event.status === 'ongoing' ? (
-                  <button
-                    onClick={() => markCompleted(event)}
-                    title="Mark as Results Pending"
-                    className="inline-flex items-center gap-1 rounded-lg border border-amber-500/20 bg-amber-500/5 px-2.5 py-1.5 text-[11px] font-medium text-amber-400/70 transition-colors hover:text-amber-400"
-                  >
-                    <CheckCircle className="h-3.5 w-3.5" />
-                    Done
+                    {event.spot_registration_available ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
+                    Spot
                   </button>
-                ) : null}
 
-                {/* {event.status !== "results_published" &&
+                  {/* Mark completed -> results_pending */}
+                  {event.status === 'upcoming' || event.status === 'ongoing' ? (
+                    <button
+                      onClick={() => {
+                        if (confirm(`Are you sure you want to mark "${event.name}" as completed?`)) {
+                          markCompleted(event)
+                        }
+                      }}
+                      title="Mark as Results Pending"
+                      className="inline-flex items-center gap-1 rounded-lg border border-amber-500/20 bg-amber-500/5 px-2.5 py-1.5 text-[11px] font-medium text-amber-400/70 transition-colors hover:text-amber-400"
+                    >
+                      <CheckCircle className="h-3.5 w-3.5" />
+                      Done
+                    </button>
+                  ) : null}
+
+                  {/* {event.status !== "results_published" &&
                   <> */}
-                <button
-                  onClick={() => openEdit(event)}
-                  className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
-                  title="Edit"
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => deleteEvent(event)}
-                  className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
-                  title="Delete"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-                {/* </>} */}
-
-                {event.status === "results_published"
-                  && <button
-                    onClick={() => navigate(`/admin/certificates/${event.id}`)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-green-500/20 bg-green-500/5 px-2.5 py-1.5 text-[11px] font-medium text-green-400/70 transition-colors hover:text-green-400"
-                    title="Certificates">
-                    <DownloadIcon className="h-3.5 w-3.5" /> Certificates
+                  <button
+                    onClick={() => openEdit(event)}
+                    className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
+                    title="Edit"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
                   </button>
-                }
+                  <button
+                    onClick={() => deleteEvent(event)}
+                    className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
+                    title="Delete"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                  {/* </>} */}
+
+                  {event.status === "results_published"
+                    && <button
+                      onClick={() => navigate(`/admin/certificates/${event.id}`)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-green-500/20 bg-green-500/5 px-2.5 py-1.5 text-[11px] font-medium text-green-400/70 transition-colors hover:text-green-400"
+                      title="Certificates">
+                      <DownloadIcon className="h-3.5 w-3.5" /> Certificates
+                    </button>
+                  }
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
+
+      </div>
+
 
       {/* ═══ Modal ═══ */}
       {modalOpen && (
@@ -365,6 +376,6 @@ export default function AdminEventsPage() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
