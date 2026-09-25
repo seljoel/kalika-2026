@@ -6,7 +6,7 @@ import type { EventWithResults } from "../../types";
 import { useEffect, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Trash } from "lucide-react";
 import StatusBadge from "../../components/ui/StatusBadge";
 
 interface Entry { name: string; department: string; }
@@ -58,7 +58,7 @@ export default function AdminCertificatesPage() {
     const addEntry = () => {
         setEntriesByPos((prev) => ({
             ...prev,
-            [activePosition]: [...(prev[activePosition] ?? []), { name: "", department: "" }],
+            [activePosition]: [...(prev[activePosition] ?? []), { name: "", department: prev[activePosition]?.[0].department || "" }],
         }));
     };
 
@@ -174,7 +174,7 @@ export default function AdminCertificatesPage() {
         {/* Editable fields */}
         <div className="mb-6 space-y-3">
             {entries.map((entry, idx) => (
-                <div key={idx} className="flex flex-wrap items-end gap-3 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-3">
+                <div key={idx} className="flex flex-wrap items-end gap-3 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-3 place-items-center">
                     <div>
                         <label className="admin-label">Name</label>
                         <input
@@ -194,8 +194,8 @@ export default function AdminCertificatesPage() {
                         />
                     </div>
                     {isGroup && entries.length > 1 && (
-                        <button onClick={() => removeEntry(idx)} className="text-sm text-red-400 hover:text-red-300">
-                            Remove
+                        <button onClick={() => removeEntry(idx)} className="text-sm text-red-400 hover:text-red-300 rounded-lg border border-red-400/40 p-2 aspect-square disabled:opacity-40">
+                            <Trash className="h-4 w-4" />
                         </button>
                     )}
                     <div className="flex gap-2">
