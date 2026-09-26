@@ -161,6 +161,7 @@ export default function EventsPage() {
                 <StatusBadge
                   status={event.status}
                   spotRegistration={event.spot_registration_available}
+                  registrations_closed={event.registrations_closed}
                   className="mb-3"
                 />
 

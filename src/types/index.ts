@@ -29,6 +29,7 @@ export interface Event {
   status: EventStatus;
   created_at: string;
   updated_at: string;
+  registrations_closed: boolean;
 }
 
 export interface Result {
@@ -112,6 +113,7 @@ export interface EventFormData {
   coordinator_contact: string;
   guidelines_url: string;
   spot_registration_available: boolean;
+  registrations_closed: boolean;
 }
 
 export interface ResultFormRow {

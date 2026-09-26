@@ -4,6 +4,7 @@ interface StatusBadgeProps {
   status: EventStatus;
   spotRegistration?: boolean;
   className?: string;
+  registrations_closed: boolean;
 }
 
 const statusConfig: Record<EventStatus, { label: string; classes: string }> = {
@@ -25,8 +26,9 @@ const statusConfig: Record<EventStatus, { label: string; classes: string }> = {
   },
 };
 
-export default function StatusBadge({ status, spotRegistration, className = '' }: StatusBadgeProps) {
+export default function StatusBadge({ status, spotRegistration, registrations_closed, className = '' }: StatusBadgeProps) {
   const config = statusConfig[status];
+  const isClosed = status === 'ongoing' && registrations_closed;
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -39,7 +41,7 @@ export default function StatusBadge({ status, spotRegistration, className = '' }
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
           </span>
         )}
-        {config.label}
+        {config.label}{isClosed && <span> (REGISTRATION CLOSED)</span>}
       </span>
       {spotRegistration && (
         <span className="inline-flex items-center rounded-full border border-kalika-warmgold/40 bg-kalika-warmgold/10 px-2.5 py-1 text-xs font-medium text-kalika-warmgold">

@@ -31,6 +31,7 @@ const emptyForm: EventFormData = {
   coordinator_contact: '',
   guidelines_url: '',
   spot_registration_available: false,
+  registrations_closed: false
 };
 
 export default function AdminEventsPage() {
@@ -72,6 +73,7 @@ export default function AdminEventsPage() {
       coordinator_contact: event.coordinator_contact || '',
       guidelines_url: event.guidelines_url || '',
       spot_registration_available: event.spot_registration_available,
+      registrations_closed: false,
     });
     setFormError(null);
     setModalOpen(true);
@@ -109,6 +111,11 @@ export default function AdminEventsPage() {
 
   async function markCompleted(event: Event) {
     await supabase.from('events').update({ status: 'results_pending' as EventStatus }).eq('id', event.id);
+    refetch();
+  }
+
+  async function toggleRegistrationStatus(event: Event) {
+    await supabase.from('events').update({ registrations_closed: !event.registrations_closed }).eq('id', event.id);
     refetch();
   }
 
@@ -193,6 +200,23 @@ export default function AdminEventsPage() {
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-2">
+                  {(event.status === "ongoing" || event.status === "upcoming") && (
+                    <button
+                      onClick={() => {
+                        if (!confirm(`Are you sure you want to ${event.registrations_closed ? "close" : "open"} registrations for "${event.name}"?`)) return;
+                        toggleRegistrationStatus(event);
+                      }}
+                      title={event.registrations_closed ? 'Open registration' : 'Close registration'}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.registrations_closed
+                        ? 'border-kalika-warmgold/30 bg-kalika-warmgold/10 text-kalika-warmgold'
+                        : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/40 hover:text-kalika-cream'
+                        }`}
+                    >
+                      {event.registrations_closed ? <ToggleRight className="h-3.5 w-3.5" /> : <ToggleLeft className="h-3.5 w-3.5" />}
+                      Regs
+                    </button>)
+                  }
+
                   {/* Spot reg toggle */}
                   <button
                     onClick={() => {
