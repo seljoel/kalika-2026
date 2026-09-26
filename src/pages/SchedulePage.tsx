@@ -142,7 +142,7 @@ export default function SchedulePage() {
                         </h3>
 
                         <div className="shrink-0">
-                          <StatusBadge status={event.status} />
+                          <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} registrations_closed={event.registrations_closed} />
                         </div>
                       </div>
 

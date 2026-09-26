@@ -148,7 +148,7 @@ export default function AdminCertificatesPage() {
             <span className="rounded-md border border-kalika-gold/20 bg-kalika-gold/5 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-kalika-gold">
                 {event.type}
             </span>
-            <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} />
+            <StatusBadge status={event.status} spotRegistration={event.spot_registration_available} registrations_closed={event.registrations_closed} />
         </div>
         <h1 className="mb-4 font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">{event.name}</h1>
 

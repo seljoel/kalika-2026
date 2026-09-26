@@ -71,6 +71,7 @@ function EventCard({ event }: { event: Event }) {
       <StatusBadge
         status={event.status}
         spotRegistration={event.spot_registration_available}
+        registrations_closed={event.registrations_closed}
         className="mb-3"
       />
 
