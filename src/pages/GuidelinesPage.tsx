@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
-import Markdown from 'react-markdown';
+import { useState } from 'react';
+import Markd from '../components/ui/markd';
 
 const guidelinesData = [
   {
@@ -117,7 +117,7 @@ function AccordionItem({
             {content.map((item, i) => (
               <li key={i} className="flex gap-3 text-sm leading-relaxed text-kalika-cream/60">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kalika-gold/40" />
-                <Markdown>{item}</Markdown>
+                <Markd content={item} />
               </li>
             ))}
           </ul>

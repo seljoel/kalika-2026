@@ -1,20 +1,20 @@
-import { useState, type FormEvent } from 'react';
 import {
-  Plus,
+  Loader2,
+  Megaphone,
   Pencil,
+  Plus,
+  Star,
   Trash2,
   X,
-  Loader2,
-  Star,
-  Megaphone,
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
-import { useSupabaseQuery } from '../../hooks/useSupabase';
-import LoadingSpinner from '../../components/ui/LoadingSpinner';
-import ErrorState from '../../components/ui/ErrorState';
+import { useState, type FormEvent } from 'react';
 import EmptyState from '../../components/ui/EmptyState';
+import ErrorState from '../../components/ui/ErrorState';
+import LoadingSpinner from '../../components/ui/LoadingSpinner';
+import Markd from '../../components/ui/markd';
+import { useSupabaseQuery } from '../../hooks/useSupabase';
+import { supabase } from '../../lib/supabase';
 import type { Announcement, AnnouncementFormData, AnnouncementPriority } from '../../types';
-import Markdown from 'react-markdown';
 
 const emptyForm: AnnouncementFormData = {
   title: '',
@@ -146,7 +146,7 @@ export default function AdminAnnouncementsPage() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 line-clamp-3 text-xs text-kalika-cream/40"><Markdown>{ann.content}</Markdown></p>
+                  <p className="mt-0.5 line-clamp-3 text-xs text-kalika-cream/40"><Markd content={ann.content} /></p>
                   <p className="mt-1 text-[10px] text-kalika-cream/20">
                     {new Date(ann.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',

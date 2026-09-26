@@ -1,10 +1,10 @@
-import { Star, Megaphone } from 'lucide-react';
-import { useSupabaseQuery } from '../hooks/useSupabase';
-import LoadingSpinner from '../components/ui/LoadingSpinner';
+import { Megaphone, Star } from 'lucide-react';
 import EmptyState from '../components/ui/EmptyState';
 import ErrorState from '../components/ui/ErrorState';
+import LoadingSpinner from '../components/ui/LoadingSpinner';
+import Markd from '../components/ui/markd';
+import { useSupabaseQuery } from '../hooks/useSupabase';
 import type { Announcement } from '../types';
-import Markdown from 'react-markdown';
 
 const priorityStyles: Record<string, { border: string; badge: string }> = {
   urgent: {
@@ -101,7 +101,7 @@ function AnnouncementCard({ announcement: ann }: { announcement: Announcement })
           </span>
         )}
       </div>
-      <p className="text-sm leading-relaxed text-kalika-cream/55"><Markdown >{ann.content}</Markdown></p>
+      <p className="text-sm leading-relaxed text-kalika-cream/55"><Markd content={ann.content} /></p>
       <p className="mt-3 text-xs text-kalika-cream/25">
         {new Date(ann.created_at).toLocaleDateString('en-IN', {
           day: 'numeric',
