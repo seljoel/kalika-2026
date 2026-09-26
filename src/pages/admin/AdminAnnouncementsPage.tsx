@@ -97,90 +97,93 @@ export default function AdminAnnouncementsPage() {
   if (error) return <ErrorState message={error} onRetry={refetch} />;
 
   return (
-    <div className="animate-fadeInUp">
-      {/* Header */}
-      <title>Announcements - Kalika admin</title>
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="flex items-center gap-3 font-serif text-2xl font-bold text-kalika-gold">
-            <Megaphone className="h-7 w-7" />
-            Announcements
-          </h1>
-          <p className="text-sm text-kalika-cream/40">Create, edit, and manage announcements</p>
+    <>
+      <div className="animate-fadeInUp">
+        {/* Header */}
+        <title>Announcements - Kalika admin</title>
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="flex items-center gap-3 font-serif text-2xl font-bold text-kalika-gold">
+              <Megaphone className="h-7 w-7" />
+              Announcements
+            </h1>
+            <p className="text-sm text-kalika-cream/40">Create, edit, and manage announcements</p>
+          </div>
+          <button
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-kalika-gold to-kalika-warmgold px-4 py-2.5 text-sm font-semibold text-kalika-bg shadow-lg shadow-kalika-gold/20 transition-all hover:shadow-kalika-gold/40"
+          >
+            <Plus className="h-4 w-4" />
+            New Announcement
+          </button>
         </div>
-        <button
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-kalika-gold to-kalika-warmgold px-4 py-2.5 text-sm font-semibold text-kalika-bg shadow-lg shadow-kalika-gold/20 transition-all hover:shadow-kalika-gold/40"
-        >
-          <Plus className="h-4 w-4" />
-          New Announcement
-        </button>
+
+        {/* List */}
+        {announcements.length === 0 ? (
+          <EmptyState title="No announcements" message="Create your first announcement." />
+        ) : (
+          <div className="space-y-2">
+            {announcements.map((ann) => (
+              <div
+                key={ann.id}
+                className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${ann.priority === 'urgent'
+                  ? 'border-red-500/20 bg-red-500/5'
+                  : ann.priority === 'important'
+                    ? 'border-kalika-gold/20 bg-kalika-gold/5'
+                    : 'border-kalika-gold/10 bg-kalika-surface'
+                  }`}
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    {ann.is_pinned && <Star className="h-3.5 w-3.5 shrink-0 fill-kalika-gold text-kalika-gold" />}
+                    <h3 className="font-medium text-kalika-cream">{ann.title}</h3>
+                    {ann.priority !== 'normal' && (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
+                          }`}
+                      >
+                        {ann.priority}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 line-clamp-3 text-xs text-kalika-cream/40"><Markdown>{ann.content}</Markdown></p>
+                  <p className="mt-1 text-[10px] text-kalika-cream/20">
+                    {new Date(ann.created_at).toLocaleDateString('en-IN', {
+                      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+                    })}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => togglePin(ann)}
+                    title={ann.is_pinned ? 'Unpin' : 'Pin'}
+                    className={`rounded-lg border p-1.5 transition-colors ${ann.is_pinned
+                      ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
+                      : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/30 hover:text-kalika-gold'
+                      }`}
+                  >
+                    <Star className={`h-3.5 w-3.5 ${ann.is_pinned ? 'fill-current' : ''}`} />
+                  </button>
+                  <button
+                    onClick={() => openEdit(ann)}
+                    className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => deleteAnnouncement(ann)}
+                    className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* List */}
-      {announcements.length === 0 ? (
-        <EmptyState title="No announcements" message="Create your first announcement." />
-      ) : (
-        <div className="space-y-2">
-          {announcements.map((ann) => (
-            <div
-              key={ann.id}
-              className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center ${ann.priority === 'urgent'
-                ? 'border-red-500/20 bg-red-500/5'
-                : ann.priority === 'important'
-                  ? 'border-kalika-gold/20 bg-kalika-gold/5'
-                  : 'border-kalika-gold/10 bg-kalika-surface'
-                }`}
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  {ann.is_pinned && <Star className="h-3.5 w-3.5 shrink-0 fill-kalika-gold text-kalika-gold" />}
-                  <h3 className="font-medium text-kalika-cream">{ann.title}</h3>
-                  {ann.priority !== 'normal' && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${ann.priority === 'urgent' ? 'bg-red-500/10 text-red-400' : 'bg-kalika-gold/10 text-kalika-gold'
-                        }`}
-                    >
-                      {ann.priority}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-0.5 line-clamp-3 text-xs text-kalika-cream/40"><Markdown>{ann.content}</Markdown></p>
-                <p className="mt-1 text-[10px] text-kalika-cream/20">
-                  {new Date(ann.created_at).toLocaleDateString('en-IN', {
-                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
-                  })}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => togglePin(ann)}
-                  title={ann.is_pinned ? 'Unpin' : 'Pin'}
-                  className={`rounded-lg border p-1.5 transition-colors ${ann.is_pinned
-                    ? 'border-kalika-gold/30 bg-kalika-gold/10 text-kalika-gold'
-                    : 'border-kalika-cream/10 bg-kalika-cream/5 text-kalika-cream/30 hover:text-kalika-gold'
-                    }`}
-                >
-                  <Star className={`h-3.5 w-3.5 ${ann.is_pinned ? 'fill-current' : ''}`} />
-                </button>
-                <button
-                  onClick={() => openEdit(ann)}
-                  className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => deleteAnnouncement(ann)}
-                  className="rounded-lg border border-red-500/15 bg-red-500/5 p-1.5 text-red-400/60 transition-colors hover:text-red-400"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
 
       {/* ═══ Modal ═══ */}
       {modalOpen && (
@@ -260,6 +263,6 @@ export default function AdminAnnouncementsPage() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
