@@ -195,7 +195,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-kalika-gold/10 py-8">
           {[
             { icon: CalendarDays, value: totalEvents, label: 'Events' },
-            { icon: Users, value: '15+', label: 'Departments' },
+            { icon: Users, value: '9', label: 'Departments' },
             { icon: Trophy, value: '3', label: 'Days' },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col items-center gap-1 px-4">
