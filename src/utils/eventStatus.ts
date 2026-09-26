@@ -14,6 +14,7 @@ import type { Event, EventStatus } from '../types';
 export function getEffectiveEventStatus(event: Event): EventStatus {
   // Permanent end-state — never override.
   if (event.status === 'results_published') return 'results_published';
+  if (event.status === "results_pending") return "results_pending";
 
   // Build full ISO timestamps from the date + time columns.
   // event.date is "YYYY-MM-DD", event.start_time / end_time is "HH:MM:SS".

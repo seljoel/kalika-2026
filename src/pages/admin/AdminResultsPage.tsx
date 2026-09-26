@@ -36,6 +36,7 @@ export default function AdminResultsPage() {
     [events]
   );
 
+
   const eventsWithResults = useMemo(() => {
     const ids = new Set(existingResults.map((r) => r.event_id));
     return ids;

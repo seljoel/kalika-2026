@@ -202,9 +202,9 @@ export default function AdminEventsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   {(event.status === "ongoing" || event.status === "upcoming") && (
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         if (!confirm(`Are you sure you want to ${event.registrations_closed ? "close" : "open"} registrations for "${event.name}"?`)) return;
-                        toggleRegistrationStatus(event);
+                        await toggleRegistrationStatus(event);
                       }}
                       title={event.registrations_closed ? 'Open registration' : 'Close registration'}
                       className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.registrations_closed
@@ -219,9 +219,9 @@ export default function AdminEventsPage() {
 
                   {/* Spot reg toggle */}
                   <button
-                    onClick={() => {
+                    onClick={async () => {
                       if (!confirm(`Are you sure you want to toggle spot registration for "${event.name}"?`)) return;
-                      toggleSpotReg(event)
+                      await toggleSpotReg(event)
                     }}
                     title={event.spot_registration_available ? 'Disable spot reg' : 'Enable spot reg'}
                     className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${event.spot_registration_available
@@ -236,9 +236,9 @@ export default function AdminEventsPage() {
                   {/* Mark completed -> results_pending */}
                   {event.status === 'upcoming' || event.status === 'ongoing' ? (
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         if (confirm(`Are you sure you want to mark "${event.name}" as completed?`)) {
-                          markCompleted(event)
+                          await markCompleted(event)
                         }
                       }}
                       title="Mark as Results Pending"
