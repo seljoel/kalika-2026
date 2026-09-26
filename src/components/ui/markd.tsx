@@ -5,7 +5,8 @@ export default function Markd({ content }: { content: string }) {
         p: ({ children }) => <p className="mb-2">{children}</p>,
         ul: ({ children }) => <ul className='list-disc ml-4'>{children}</ul>,
         ol: ({ children }) => <ul className='list-decimal ml-4'>{children}</ul>,
-        li: ({ children }) => <li className='list-item'>{children}</li>
+        li: ({ children }) => <li className='list-item'>{children}</li>,
+        a: ({ children }) => <a className="text-kalika-cream underline underline-offset-2 hover:text-kalika-cream/80 transition-all">{children}</a>
     }}>
         {content}
     </Markdown>
