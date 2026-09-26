@@ -14,6 +14,7 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import ErrorState from '../../components/ui/ErrorState';
 import EmptyState from '../../components/ui/EmptyState';
 import type { Announcement, AnnouncementFormData, AnnouncementPriority } from '../../types';
+import Markdown from 'react-markdown';
 
 const emptyForm: AnnouncementFormData = {
   title: '',
@@ -144,7 +145,7 @@ export default function AdminAnnouncementsPage() {
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-xs text-kalika-cream/40">{ann.content}</p>
+                <p className="mt-0.5 line-clamp-3 text-xs text-kalika-cream/40"><Markdown>{ann.content}</Markdown></p>
                 <p className="mt-1 text-[10px] text-kalika-cream/20">
                   {new Date(ann.created_at).toLocaleDateString('en-IN', {
                     day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',

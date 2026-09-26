@@ -15,6 +15,7 @@ import StatusBadge from '../components/ui/StatusBadge';
 import { useEvents } from '../hooks/useEvents';
 import { useSupabaseQuery } from '../hooks/useSupabase';
 import type { Announcement, Event, LeaderboardSummary } from '../types';
+import Markdown from 'react-markdown';
 
 /* ─── Section wrapper ─── */
 function Section({
@@ -278,7 +279,7 @@ export default function HomePage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm leading-relaxed text-kalika-cream/50">{ann.content}</p>
+                  <p className="text-sm leading-relaxed text-kalika-cream/50"><Markdown>{ann.content}</Markdown></p>
                   <p className="mt-2 text-xs text-kalika-cream/30">
                     {new Date(ann.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric',
