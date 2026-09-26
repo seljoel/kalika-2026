@@ -59,7 +59,7 @@ const guidelinesData = [
   {
     title: 'Appeal Guidelines',
     content: [
-      '**Time Limit for Appeal**: All appeals must be submitted **within 1 hour of the official announcement of the result**. Appeals submitted after the specified time limit will not be considered.',
+      '**Time Limit for Appeal**: All appeals must be submitted **within 30 minutes of the official announcement of the result**. Appeals submitted after the specified time limit will not be considered.',
       '**Presence of Department Representative**: The **concerned Department Representative (DR)** of the participant must be present **along with the participant** while submitting the appeal request.',
       '**Written Appeal Request**: The appeal must be **submitted in written form**, clearly stating the reason and details of the appeal.',
       '**Signature and Submission**: The written appeal request must be **signed by the concerned Department Representative** and personally handed over to the designated authority/appeal committee.',
