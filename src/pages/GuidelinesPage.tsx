@@ -64,8 +64,8 @@ const guidelinesData = [
       '**Written Appeal Request**: The appeal must be **submitted in written form**, clearly stating the reason and details of the appeal.',
       '**Signature and Submission**: The written appeal request must be **signed by the concerned Department Representative** and personally handed over to the designated authority/appeal committee.',
       '**Genuine Grounds Only**: An appeal will be considered only if the request is **genuine, relevant, and in accordance with the prescribed guidelines**.',
-      '**Unnecessary Appeals**: **Unnecessary, frivolous, or unsupported appeal requests are strongly discouraged** and may not be considered by the appeal committee.',
-      '**Decision of the Appeal Committee**: All appeals will be reviewed by the designated authority/appeal committee, and the decision taken after reviewing the appeal will be considered final.',],
+      '**Unnecessary Appeals**: **Unnecessary, frivolous, or unsupported appeal requests are strongly discouraged** and may not be considered by the authority.',
+      '**Decision of the Authority**: All appeals will be reviewed by the designated authority, and the decision taken after reviewing the appeal will be considered final.',],
   },
   {
     title: 'Code of Conduct',
