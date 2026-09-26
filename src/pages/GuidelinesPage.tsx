@@ -2,7 +2,7 @@ import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
 import Markd from '../components/ui/markd';
 
-const guidelinesData = [
+const guidelinesData: ({ title: string; content: string[] } | { title: string; content: string; list: false })[] = [
   {
     title: 'General Rules',
     content: [
@@ -68,6 +68,31 @@ const guidelinesData = [
       '**Decision of the Authority**: All appeals will be reviewed by the designated authority, and the decision taken after reviewing the appeal will be considered final.',],
   },
   {
+    title: 'Appeal Letter Format',
+    list: false,
+    content:
+      `1. **Left Margin:** A proper margin on the *left side* of the letter is mandatory.
+2. **Heading:** The heading may be placed at the *top centre* of the letter. It is optional.
+3. **Chest No.:** The *Chest No.* must be mentioned at the *top-right corner*.
+4. **Recipient:**
+
+    **To**
+    
+    **The Organizing Committee – Kalika ’26**
+5. **Date:** The date must be mentioned below the recipient details.
+6. **Subject:** The subject of the letter must be clearly mentioned below the date.
+7. **Content:** The main content of the letter should be written clearly below the subject.
+8. **Signature:** At the bottom of the letter, mention:
+   * Department Representative’s Name
+   * Department
+   * Signature
+9. **Envelope:** The envelope must contain:
+   * Event Name
+   * Department
+   * Chest No.
+   * Time of submission of the envelope to the Registration Team.`
+  },
+  {
     title: 'Code of Conduct',
     content: [
       'Respect all fellow participants, judges, and organizers.',
@@ -84,10 +109,11 @@ function AccordionItem({
   content,
   isOpen,
   onToggle,
-  index,
+  index
 }: {
   title: string;
-  content: string[];
+  content: string | string[];
+  list: boolean;
   isOpen: boolean;
   onToggle: () => void;
   index: number;
@@ -113,14 +139,17 @@ function AccordionItem({
       </button>
       {isOpen && (
         <div className="animate-fadeIn border-t border-kalika-gold/10 px-5 py-4">
-          <ul className="space-y-2">
-            {content.map((item, i) => (
-              <li key={i} className="flex gap-3 text-sm leading-relaxed text-kalika-cream/60">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kalika-gold/40" />
-                <Markd content={item} />
-              </li>
-            ))}
-          </ul>
+          {typeof content === "string" ?
+            <div className='leading-relaxed text-sm text-kalika-cream'> <Markd content={content} /></div>
+            : <ul className="space-y-2">
+              {content.map((item, i) => (
+                <li key={i} className="flex gap-3 text-sm leading-relaxed text-kalika-cream">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-kalika-gold/40" />
+                  <Markd content={item} />
+                </li>
+              ))}
+            </ul>}
+
         </div>
       )}
     </div>
@@ -156,6 +185,7 @@ export default function GuidelinesPage() {
             key={section.title}
             title={section.title}
             content={section.content}
+            list={typeof section.content !== "string"}
             isOpen={openIndex === index}
             onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             index={index}
