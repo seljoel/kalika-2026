@@ -10,6 +10,7 @@ import {
   ToggleRight,
   CheckCircle,
   DownloadIcon,
+  UndoIcon
 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useEvents } from '../../hooks/useEvents';
@@ -122,6 +123,13 @@ export default function AdminEventsPage() {
   async function deleteEvent(event: Event) {
     if (!confirm(`Delete "${event.name}"? This cannot be undone.`)) return;
     await supabase.from('events').delete().eq('id', event.id);
+    refetch();
+  }
+
+  async function unpublishEventResults(event: Event) {
+    if (!confirm(`Unpublish "${event.name}" results? This cannot be undone.`)) return;
+    await supabase.from('results').delete().eq('event_id', event.id);
+    await supabase.from('events').update({ status: "results_pending" as EventStatus }).eq('id', event.id);
     refetch();
   }
 
@@ -266,6 +274,16 @@ export default function AdminEventsPage() {
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                   {/* </>} */}
+
+                  {event.status === "results_published" &&
+                    <button
+                      onClick={() => unpublishEventResults(event)}
+                      className="rounded-lg border border-kalika-gold/15 bg-kalika-gold/5 p-1.5 text-kalika-gold/60 transition-colors hover:text-kalika-gold"
+                      title="Unpublish event results"
+                    >
+                      <UndoIcon className="h-3.5 w-3.5" />
+                    </button>
+                  }
 
                   {event.status === "results_published"
                     && <button
