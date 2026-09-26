@@ -90,8 +90,8 @@ export default function ResultsPage() {
               key={type}
               onClick={() => setTypeFilter(typeFilter === type ? null : type)}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-all ${typeFilter === type
-                  ? 'border-kalika-gold/50 bg-kalika-gold/15 text-kalika-gold'
-                  : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
+                ? 'border-kalika-gold/50 bg-kalika-gold/15 text-kalika-gold'
+                : 'border-kalika-gold/10 bg-kalika-surface text-kalika-cream/50 hover:border-kalika-gold/25 hover:text-kalika-cream'
                 }`}
             >
               {type}
@@ -180,7 +180,7 @@ export default function ResultsPage() {
                               </p>
                               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-kalika-cream/40">
                                 {r.year && (
-                                  <span>Year {r.year}</span>
+                                  <span>{r.year} Year</span>
                                 )}
                                 {dept && (
                                   <>
