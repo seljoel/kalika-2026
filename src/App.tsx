@@ -27,14 +27,14 @@
         {/* ═══ Public Routes ═══ */}
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/events" element={<EventsPage />} />
+          {/* <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:id" element={<EventDetailPage />} />
           <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/announcements" element={<AnnouncementsPage />} />
           <Route path="/guidelines" element={<GuidelinesPage />} />
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact" element={<ContactPage />} /> */}
         </Route>
 
         {/* ═══ Admin Routes ═══ */}
