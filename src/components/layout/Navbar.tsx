@@ -4,13 +4,13 @@ import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/events', label: 'Events' },
-  { to: '/schedule', label: 'Schedule' },
-  { to: '/results', label: 'Results' },
-  { to: '/leaderboard', label: 'Leaderboard' },
-  { to: '/announcements', label: 'Announcements' },
-  { to: '/guidelines', label: 'Guidelines' },
-  { to: '/contact', label: 'Contact' },
+  // { to: '/events', label: 'Events' },
+  // { to: '/schedule', label: 'Schedule' },
+  // { to: '/results', label: 'Results' },
+  // { to: '/leaderboard', label: 'Leaderboard' },
+  // { to: '/announcements', label: 'Announcements' },
+  // { to: '/guidelines', label: 'Guidelines' },
+  // { to: '/contact', label: 'Contact' },
 ];
 
 export default function Navbar() {

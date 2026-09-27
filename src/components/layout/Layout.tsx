@@ -22,7 +22,7 @@ export default function Layout() {
       </main>
 
       <Footer />
-      <MobileBottomNav />
+      {/* <MobileBottomNav /> */}
     </div>
   );
 }
