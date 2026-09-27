@@ -97,7 +97,7 @@ export default function CountdownTimer() {
             🎉 Fest Concluded
           </span>
         </div>
-        <p className="text-xs text-kalika-cream/30">
+        <p className="text-xs text-kalika-cream/90">
           Thank you for being part of KALIKA 2026!
         </p>
       </div>

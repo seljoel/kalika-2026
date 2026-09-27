@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, ChevronDown, ChevronUp, Trophy } from 'lucide-react';
+import { BarChart3, ChevronDown, ChevronUp, Crown, Trophy } from 'lucide-react';
 import { useSupabaseQuery } from '../hooks/useSupabase';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 import EmptyState from '../components/ui/EmptyState';
@@ -31,6 +31,46 @@ export default function LeaderboardPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       {/* Header */}
       <title>Leaderboard - Kalika 2026, TKMCE</title>
+
+      <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* Kalathilakam */}
+        <div
+          className="animate-fadeInUp relative overflow-hidden rounded-2xl border border-kalika-gold/20 bg-gradient-to-br from-kalika-surface via-kalika-surface to-kalika-maroon/50 p-6 text-center shadow-lg shadow-black/20"
+        >
+          <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-kalika-gold/10 blur-2xl" />
+          <Crown className="mx-auto mb-2 h-7 w-7 text-kalika-gold drop-shadow-[0_0_6px_rgba(212,175,55,0.35)]" />
+          <h1 className="mt-1 text-2xl font-bold text-kalika-gold sm:text-3xl">കലാതിലകം</h1>
+          <div className="mx-auto my-3 h-px w-12 bg-kalika-gold/30" />
+          <p className="font-serif text-2xl font-semibold text-kalika-cream">Akshadha A</p>
+          <p className="mt-0.5 text-sm text-kalika-cream/40">Civil Engineering &middot; 1st year</p>
+        </div>
+
+        {/* Kalaprathibha */}
+        <div
+          className="animate-fadeInUp relative overflow-hidden rounded-2xl border border-kalika-gold/20 bg-gradient-to-br from-kalika-surface via-kalika-surface to-kalika-maroon/50 p-6 text-center shadow-lg shadow-black/20"
+          style={{ animationDelay: '0.05s' }}
+        >
+          <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-kalika-gold/10 blur-2xl" />
+          <Crown className="mx-auto mb-2 h-7 w-7 text-kalika-gold drop-shadow-[0_0_6px_rgba(212,175,55,0.35)]" />
+          <h1 className="mt-1 text-2xl font-bold text-kalika-gold sm:text-3xl">കലാപ്രതിഭ</h1>
+          <div className="mx-auto my-3 h-px w-12 bg-kalika-gold/30" />
+          <p className="font-serif text-2xl font-semibold text-kalika-cream">Jithul K</p>
+          <p className="mt-0.5 text-sm text-kalika-cream/40">Computer Science &amp; Engineering &middot; 1st year</p>
+        </div>
+      </div>
+      {/* 
+      <div className="mb-8 animate-fadeInUp">
+        <h1>കലാതിലകം</h1>
+        <div>Akshadha AK</div>
+        <div>Civil Engineering (1st year)</div>
+      </div> */}
+
+      {/* <div className="mb-8 animate-fadeInUp">
+        <h1>കലാപ്രതിഭ</h1>
+        <div>Jithul K</div>
+        <div>Computer Science & Engineering (1st year)</div>
+      </div> */}
+
       <div className="mb-8 animate-fadeInUp">
         <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-kalika-gold sm:text-4xl">
           <BarChart3 className="h-8 w-8" />
