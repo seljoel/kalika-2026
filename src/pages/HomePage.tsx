@@ -98,10 +98,10 @@ export default function HomePage() {
   const { data: allEvents, loading: eventsLoading, error: eventsError, refetch: refetchEvents } =
     useEvents();
 
-  // const { data: announcements, loading: annLoading } =
-  //   useSupabaseQuery<Announcement>('announcements', '*', (q) =>
-  //     (q as any).order('is_pinned', { ascending: false }).order('created_at', { ascending: false }).limit(3)
-  //   );
+  const { data: announcements, loading: annLoading } =
+    useSupabaseQuery<Announcement>('announcements', '*', (q) =>
+      (q as any).order('is_pinned', { ascending: false }).order('created_at', { ascending: false }).limit(3)
+    );
 
   const { data: leaderboard, loading: lbLoading } =
     useSupabaseQuery<LeaderboardSummary>('leaderboard_summary', '*', (q) =>
@@ -122,7 +122,7 @@ export default function HomePage() {
     festPhase === 'post'
       ? 'Thank you for making KALIKA 2026 unforgettable!'
       : festPhase === 'live'
-        ? "We will be back soon!" // 'The festival is happening now!'
+        ? 'The festival is happening now!'
         : 'September 25 – 27 \u00a0•\u00a0 Kollam, Kerala';
 
   return (
@@ -164,7 +164,7 @@ export default function HomePage() {
 
           <CountdownTimer />
 
-          {/* <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/events"
               className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-kalika-gold to-kalika-warmgold px-6 py-3 text-sm font-semibold text-kalika-bg shadow-lg shadow-kalika-gold/20 transition-all hover:shadow-kalika-gold/40"
@@ -178,20 +178,20 @@ export default function HomePage() {
             >
               View Schedule
             </Link>
-          </div> */}
+          </div>
         </div>
 
         {/* Scroll indicator */}
-        {/* <div className="absolute bottom-8 flex flex-col items-center gap-2 animate-float">
+        <div className="absolute bottom-8 flex flex-col items-center gap-2 animate-float">
           <span className="text-[10px] uppercase tracking-widest text-kalika-cream/30">Scroll</span>
           <div className="h-8 w-5 rounded-full border border-kalika-cream/20 p-1">
             <div className="mx-auto h-2 w-1 animate-bounce rounded-full bg-kalika-gold/50" />
           </div>
-        </div> */}
+        </div>
       </section>
 
       {/* ═══ STATS BAR ═══ */}
-      {/* <section className="border-y border-kalika-gold/10 bg-kalika-surface/50">
+      <section className="border-y border-kalika-gold/10 bg-kalika-surface/50">
         <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-kalika-gold/10 py-8">
           {[
             { icon: CalendarDays, value: totalEvents, label: 'Events' },
@@ -207,10 +207,10 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section> */}
+      </section>
 
       {/* ═══ HAPPENING NOW ═══ */}
-      {/* {eventsLoading ? (
+      {eventsLoading ? (
         <LoadingSpinner message="Loading events..." />
       ) : eventsError ? (
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -242,10 +242,10 @@ export default function HomePage() {
             </Section>
           )}
         </>
-      )} */}
+      )}
 
       {/* ═══ LATEST ANNOUNCEMENTS ═══ */}
-      {/* <section className="border-t border-kalika-gold/10 bg-kalika-surface/30">
+      <section className="border-t border-kalika-gold/10 bg-kalika-surface/30">
         <Section
           title="Latest Announcements"
           action={{ to: '/announcements', label: 'View All' }}
@@ -295,12 +295,13 @@ export default function HomePage() {
             </div>
           )}
         </Section>
-      </section> */}
+      </section>
 
-      {/* <section
+      <section
         style={{ fontFamily: "Noto Serif Malayalam" }}
         className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-kalika-surface/50"
       >
+        {/* Background Kathakali */}
         <div
           className="pointer-events-none absolute left-0 top-0 h-full w-auto -translate-x-1/2 opacity-5
       [mask-image:linear-gradient(to_right,transparent_0%,black_50%,transparent_100%)]
@@ -312,6 +313,8 @@ export default function HomePage() {
             className="h-full w-full object-cover object-center"
           />
         </div>
+
+        {/* Content */}
         <div
           className="relative mx-auto w-full max-w-2xl min-w-0 space-y-6 px-5 py-10 sm:px-8"
           style={{ overflowWrap: "anywhere" }}
@@ -349,10 +352,10 @@ export default function HomePage() {
             <p className="font-medium">കലിക 2026</p>
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* ═══ LEADERBOARD PREVIEW ═══ */}
-      {/* <Section
+      <Section
         title="Leaderboard"
         subtitle="Department standings"
         action={{ to: '/leaderboard', label: 'Full Leaderboard' }}
@@ -369,6 +372,7 @@ export default function HomePage() {
                 to="/leaderboard"
                 className="group flex items-center gap-4 rounded-xl border border-kalika-gold/10 bg-kalika-surface p-4 transition-all hover:border-kalika-gold/25"
               >
+                {/* Rank */}
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-serif text-lg font-bold ${i === 0
                     ? 'bg-yellow-500/15 text-yellow-400'
@@ -382,6 +386,7 @@ export default function HomePage() {
                   {i + 1}
                 </div>
 
+                {/* Name + bar */}
                 <div className="min-w-0 flex-1">
                   <p className="mb-1.5 text-sm font-semibold text-kalika-cream group-hover:text-kalika-gold transition-colors">
                     {dept.department_name}
@@ -394,6 +399,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
+                {/* Points */}
                 <span className="shrink-0 font-serif text-lg font-bold text-kalika-gold">
                   {dept.total_points}
                 </span>
@@ -401,7 +407,7 @@ export default function HomePage() {
             ))}
           </div>
         )}
-      </Section> */}
+      </Section>
     </div>
   );
 }
